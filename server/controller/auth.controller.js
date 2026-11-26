@@ -77,12 +77,6 @@ router.route("/login") // auth/login
                         status: 400
                     })
                 }
-                if (user.isVerified) {
-                    return next({
-                        msg: "User not verified, please verify your account",
-                        status: 400
-                    })
-                }
                 if (user) {
                     var verifyPassword = passwordHash.verify(req.body.password, user.password)
                     if (verifyPassword) {
@@ -146,7 +140,8 @@ router.route('/register')
                         })
                     }
                     map_user_request(req.body, newUser)
-                    newUser.isVerified = req.body.isVerified
+                    newUser.isVerified = true
+                    newUser.role = "user"
                     newUser.password = passwordHash.generate(req.body.password)
                     newUser.save()
                         .then(user => {

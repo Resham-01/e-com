@@ -1,0 +1,15 @@
+:root {
+  --primary-color: #8B5E3C;
+  /* Warm Wood */
+  --secondary-color: #9CAF88;
+  /* Sage Green */
+  --accent-color: #D4A373;
+  /* Light Wood */
+  --background-color: #FAF9F6;
+  /* Cream */
+  --text-color: #333333;
+  /* Dark Gray */
+  --light-text: #F0F0F0;
+  --card-bg: #FFFFFF;
+  --font-main: 'Poppins', sans-serif;
+}

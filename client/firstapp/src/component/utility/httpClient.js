@@ -11,15 +11,18 @@ const getHeader = (isSecured) => {
         "Content-Type": "application/json"
     }
     if (isSecured) {
-        var token = JSON.parse(localStorage.getItem("user_details"))
-        options["Authorization"] = token && token.token? token.token : null
+        let token = null
+        try {
+            token = JSON.parse(localStorage.getItem("user_details") || "{}").token
+        } catch { }
+        options["Authorization"] = token || null
     }
     return options
 }
 
-const GET = (url, data, params) => {
-    return myAxios.get(url, data, {
-        headers: getHeader()
+const GET = (url, data, isSecured = false) => {
+    return myAxios.get(url, {
+        headers: getHeader(isSecured)
     })
 }
 
@@ -46,51 +49,42 @@ const UPLOAD = (method, url, data, files = []) => {
     const xhr = new XMLHttpRequest()
     const formData = new FormData()
 
-    console.log("data :", data)
-    console.log("files : ", files)  
-
-    for (var key in data) {
-        formData.append(key, data[key])
+    for (const key in data) {
+        if (key === "filesToUpload" || key === "imagesToRemove") continue
+        const value = data[key]
+        if (value === undefined || value === null) continue
+        formData.append(key, value)
     }
 
-    // for single file
-
-    // if (files.length) {
-    //     formData.append('img', files[0], files.filename)
-    // }
-
-
-    // for multiple file upload
     if (files.length) {
-        files.forEach((item, index) => {
-            formData.append('img', files[index])
-        })
+        files.forEach(item => formData.append("img", item))
     }
 
+    const parseResponse = () => {
+        try {
+            return JSON.parse(xhr.responseText)
+        } catch {
+            return xhr.responseText
+        }
+    }
 
     return new Promise((resolve, reject) => {
-        // console.log("within a promise")
         xhr.onreadystatechange = () => {
-            // console.log(" within a onreadystatechange")
-            if (xhr.readyState === 4) {
-                // console.log("req-res cycle completed")
-                if (xhr.status === 200) {
-                    // console.log("success in a file upload")
-                    resolve(xhr.response)
-                }
-                else {
-                    // console.log("failure in a file upload")
-                    reject(xhr.response)
-                }
+            if (xhr.readyState !== 4) return
+            if (xhr.status >= 200 && xhr.status < 300) {
+                resolve({ data: parseResponse() })
+            } else {
+                reject({ response: { data: parseResponse() } })
             }
         }
 
-        var token = JSON.parse(localStorage.getItem("user_details")).token
-        // console.log("token is: ", token)
-        xhr.open(method, `${BaseURL}${url}?token=${token}`, true)
-        // xhr.setRequestHeader("Authorization", token);
+        let token = null
+        try {
+            token = JSON.parse(localStorage.getItem("user_details") || "{}").token
+        } catch { }
 
-        xhr.send(formData);
+        xhr.open(method, `${BaseURL}${url}?token=${token || ""}`, true)
+        xhr.send(formData)
     })
 }
 

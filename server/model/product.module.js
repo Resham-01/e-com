@@ -47,6 +47,21 @@ const productSchema = mongoose.Schema({
     vendor: {
         type: ObjectId,
         ref: "user"
+    },
+    stock: {
+        type: Number,
+        default: 0,
+        min: 0
+    },
+    isAvailable: {
+        type: Boolean,
+        default: true
+    },
+    averageRating: {
+        type: Number,
+        default: 0,
+        min: 0,
+        max: 5
     }
     
 }, { timestamps: true })

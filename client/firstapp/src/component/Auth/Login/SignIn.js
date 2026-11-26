@@ -6,7 +6,6 @@ import { Notify } from '../../utility/toaster';
 import httpClient from '../../utility/httpClient';
 import { ErrorHandler } from '../../utility/ErrorHandler';
 import "./Login.component.css"
-import { isAuthenticated } from '../../utility/isAuthenticated';
 
 
 const initialFormData = {
@@ -37,31 +36,26 @@ export const SignIn = props => {
     const handleSubmit = event => {
         event.preventDefault()
         setIsSubmitting(true)
+
         httpClient.POST("auth/login", formData)
             .then(response => {
                 Notify.ShowSuccess(`Welcome ${formData.userName}`)
-                // console.log(response);
-                // localStorage.setItem("user_details", JSON.stringify(response.data.user_details))
-                localStorage.setItem("user_details", JSON.stringify(response.data.user_details))
-                console.log(isAuthenticated())
 
-                if (isAuthenticated() && isAuthenticated().role === "admin") {
-                    navigate("/admin/dashboard?")
+                const userDetails = response.data.user_details;
+                localStorage.setItem("user_details", JSON.stringify(userDetails))
+                window.dispatchEvent(new Event("cartChanged"))
+
+                if (userDetails.role === "admin") {
+                    navigate("/admin/dashboard")
                 }
                 else {
-                    navigate("/user/profile")
+                    navigate("/")
                 }
-                // isAuthenticated() && isAuthenticated().role === "admin" ?
-                // navigate("/admin/dashboard?")
-                // : navigate("/user/profile")
-                // navigate("/")
             })
             .catch(err => {
-                setIsSubmitting(false)
-                // Notify.ShowError(err.response.data.err)
                 ErrorHandler(err)
-            }
-            )
+                setIsSubmitting(false)
+            })
     }
 
     const toggleShowPassword = () => {
@@ -69,26 +63,31 @@ export const SignIn = props => {
     };
 
     return (
-        <div className='signin-background'>
-            <div className='signin-container'>
-                <h1 className='text-center'>Log In</h1>
+        <div className='furni-auth-wrapper'>
+            <div className='furni-auth-card'>
+                <h1 className='text-center furni-auth-title'>Log In</h1>
                 <form onSubmit={handleSubmit}>
-                    <label htmlFor='username'>Username</label>
-                    <input
-                        type='text'
-                        name="userName"
-                        className='form-control from-control-lg'
-                        onChange={handleChange}
-                    />
+                    <div className="mb-3">
+                        <label htmlFor='username' className="form-label">Username</label>
+                        <input
+                            type='text'
+                            name="userName"
+                            className='form-control furni-input'
+                            onChange={handleChange}
+                        />
+                    </div>
 
-                    <label htmlFor='password'>Password</label>
-                    <input
-                        type={showPassword ? 'text' : 'password'}
-                        name='password'
-                        className='form-control from-control-lg'
-                        onChange={handleChange}
-                    />
-                    <div className="form-check mt-2">
+                    <div className="mb-3">
+                        <label htmlFor='password' className="form-label">Password</label>
+                        <input
+                            type={showPassword ? 'text' : 'password'}
+                            name='password'
+                            className='form-control furni-input'
+                            onChange={handleChange}
+                        />
+                    </div>
+
+                    <div className="form-check mb-3">
                         <input
                             type="checkbox"
                             className="form-check-input"
@@ -103,13 +102,14 @@ export const SignIn = props => {
 
                     <Button
                         enabledLabel="Login"
-                        disabledLabel="LoginingIn..."
+                        disabledLabel="Logging In..."
                         isSubmitting={isSubmitting}
                         isValidForm={isValidForm}
+                        className="btn furni-btn w-100"
                     ></Button>
-                    <div className="d-flex justify-content-between">
-                    <p>Don't have an Account? <Link to={"/register"} className='text-info'>Register</Link></p>
-                    <Link to={"/forgot-password"} className='text-danger'>Forgot password?</Link>
+                    <div className="d-flex justify-content-between mt-3 text-sm">
+                        <p>Don't have an Account? <Link to={"/register"} className='furni-link-text'>Register</Link></p>
+                        <Link to={"/forgot-password"} className='furni-link-danger'>Forgot password?</Link>
                     </div>
                 </form>
             </div>

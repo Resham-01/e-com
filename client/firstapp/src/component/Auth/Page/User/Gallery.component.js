@@ -38,18 +38,20 @@ const images = [
 
 export const Gallery = () => {
   return (
-    <div className="fade-in">
-      <div className="container">
-        <h2 className="section-title">Gallery</h2>
-        <div className="row">
+    <div className="fade-in furni-home">
+      <div className="container py-5">
+        <h2 className="section-title text-center mb-5">Gallery</h2>
+        <div className="row g-4">
           {images.map(image => (
-            <div className="col-lg-4 col-md-6 mb-4" key={image.id}>
-              <div className="card">
-                <img src={image.imageUrl} className="card-img-top" alt={image.title} />
+            <div className="col-lg-4 col-md-6" key={image.id}>
+              <div className="card furni-card h-100">
+                <div className="card-img-wrapper">
+                  <img src={image.imageUrl} className="card-img-top" alt={image.title} />
+                </div>
                 <div className="card-body">
                   <h5 className="card-title">{image.title}</h5>
-                  <p className="card-text">{image.description}</p>
-                  <Link to={`/gallery/${image.id}`} className="btn btn-primary">View Details</Link>
+                  <p className="card-text text-muted">{image.description}</p>
+                  <Link to={`/gallery/${image.id}`} className="btn furni-btn-sm mt-3">View Details</Link>
                 </div>
               </div>
             </div>

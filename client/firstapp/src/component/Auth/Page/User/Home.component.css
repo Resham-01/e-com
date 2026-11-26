@@ -1,88 +1,136 @@
-.jumbotron {
-    padding: 2rem 1rem;
+.furni-home {
+    background-color: var(--background-color);
+}
+
+.furni-hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1618220179428-22790b461013?ixlib=rb-4.0.3&auto=format&fit=crop&w=2600&q=80');
+    background-size: cover;
+    background-position: center;
+    height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.hero-content p {
+    font-size: 1.5rem;
     margin-bottom: 2rem;
-    background-color: #f8f9fa;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
 }
 
-/* Style the product cards */
-.card {
-    transition: transform 0.2s, box-shadow 0.2s;
+.furni-btn-lg {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 12px 30px;
+    font-size: 1.2rem;
+    border-radius: 30px;
+    border: none;
+    transition: transform 0.3s ease, background-color 0.3s ease;
 }
 
-.card:hover {
-    transform: scale(1.05);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+.furni-btn-lg:hover {
+    background-color: #6d4a30;
+    transform: translateY(-2px);
+    color: white;
 }
 
-/* Set a fixed size for card images and maintain aspect ratio */
+.section-title {
+    color: var(--primary-color);
+    font-weight: 700;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 15px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background-color: var(--secondary-color);
+}
+
+.furni-card {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background-color: var(--card-bg);
+}
+
+.furni-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.card-img-wrapper {
+    height: 250px;
+    overflow: hidden;
+}
+
 .card-img-top {
+    height: 100%;
     width: 100%;
-    height: 200px;
     object-fit: cover;
-    aspect-ratio: 1;
+    transition: transform 0.5s ease;
 }
 
-/* Style the footer */
-footer {
-    padding: 2rem 1rem;
-    background-color: #f8f9fa;
+.furni-card:hover .card-img-top {
+    transform: scale(1.05);
 }
 
-/* Animations */
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
+.furni-badge {
+    background-color: var(--secondary-color);
+    color: white;
+    font-weight: 500;
+    border-radius: 4px;
+    padding: 5px 10px;
 }
 
-.fade-in {
-    animation: fadeIn 2s ease-in;
+.price-tag {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary-color);
 }
 
-/* Animate.css integration */
-.animated {
-    animation-duration: 1s;
-    animation-fill-mode: both;
+.card-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
 }
 
-@keyframes bounceIn {
-    from, 20%, 40%, 60%, 80%, to {
-        -webkit-animation-timing-function: cubic-bezier(0.215, 0.610, 0.355, 1.000);
-        animation-timing-function: cubic-bezier(0.215, 0.610, 0.355, 1.000);
-    }
-    0% {
-        opacity: 0;
-        -webkit-transform: scale3d(.3, .3, .3);
-        transform: scale3d(.3, .3, .3);
-    }
-    20% {
-        -webkit-transform: scale3d(1.1, 1.1, 1.1);
-        transform: scale3d(1.1, 1.1, 1.1);
-    }
-    40% {
-        -webkit-transform: scale3d(.9, .9, .9);
-        transform: scale3d(.9, .9, .9);
-    }
-    60% {
-        opacity: 1;
-        -webkit-transform: scale3d(1.03, 1.03, 1.03);
-        transform: scale3d(1.03, 1.03, 1.03);
-    }
-    80% {
-        -webkit-transform: scale3d(.97, .97, .97);
-        transform: scale3d(.97, .97, .97);
-    }
-    to {
-        opacity: 1;
-        -webkit-transform: scale3d(1, 1, 1);
-        transform: scale3d(1, 1, 1);
-    }
+.furni-btn-sm {
+    background-color: white;
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    border-radius: 20px;
+    padding: 5px 15px;
+    width: 100%;
+    transition: all 0.3s ease;
 }
 
-.bounce-in {
-    -webkit-animation-name: bounceIn;
-    animation-name: bounceIn;
+.furni-btn-sm:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.furni-features {
+    background-color: #E8E8E4;
+}
+
+.features-icon {
+    color: var(--primary-color);
 }

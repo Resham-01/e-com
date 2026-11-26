@@ -1,0 +1,13 @@
+.product-rating {
+    gap: 6px;
+}
+
+.product-rating-stars i {
+    font-size: 0.9rem;
+    margin-right: 2px;
+}
+
+.product-rating-score {
+    color: var(--primary-color);
+    font-weight: 600;
+}

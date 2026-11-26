@@ -1,135 +1,62 @@
-.header {
-    position: sticky;
-    top: 0;
-    height: 70px;
-    background-color: rgb(55, 98, 158);
-    z-index: 1000;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 20px;
+.furni-navbar {
+    background-color: var(--background-color) !important;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 1rem 2rem;
 }
 
-.nav-links {
-    display: flex;
-    justify-content: space-evenly;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    flex-grow: 1;
+.furni-brand {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-color) !important;
+    font-family: var(--font-main);
+    letter-spacing: 1px;
 }
 
-li {
-    padding: 10px;
+.furni-link {
+    color: var(--text-color) !important;
+    font-weight: 500;
+    margin: 0 10px;
+    transition: color 0.3s ease;
 }
 
-a {
-    text-decoration: none;
+.furni-link:hover,
+.furni-link.active {
+    color: var(--primary-color) !important;
+}
+
+.furni-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 8px 20px;
+    transition: background-color 0.3s ease;
+}
+
+.furni-btn:hover {
+    background-color: #6d4a30;
+    /* Darker shade of primary */
     color: white;
 }
 
-a:hover {
-    color: aqua;
-    cursor: pointer;
+.furni-btn-outline {
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    border-radius: 25px;
+    padding: 6px 18px;
+    transition: all 0.3s ease;
 }
 
-.active-class {
-    color: aquamarine;
-    border-bottom: 3px solid black;
+.furni-btn-outline:hover {
+    background-color: var(--primary-color);
+    color: white;
 }
 
-.profile-picture {
-    width: 35px;
-    height: 35px;
-    border-radius: 50%;
-    margin-right: 10px;
-    object-fit: cover;
+.furni-cart-icon {
+    color: var(--text-color);
+    transition: color 0.3s;
 }
 
-.toggle-button {
-    display: none;
-}
-
-.profile-menu {
-    position: relative;
-}
-
-.dropdown-menu {
-    display: none;
-    position: absolute;
-    top: 44px;
-    right: 0;
-    background-color: white;
-    color: black;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    padding: 10px;
-    flex-direction: column;
-}
-
-.profile-menu:hover .dropdown-menu {
-    display: flex;
-}
-
-.dropdown-menu a,
-.dropdown-menu div {
-    padding: 5px 10px;
-    cursor: pointer;
-    text-decoration: none;
-    color: black;
-}
-
-.dropdown-menu a:hover,
-.dropdown-menu div:hover {
-    background-color: #f0f0f0;
-}
-
-@media (max-width: 768px) {
-    .header {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 10px;
-    }
-
-    .nav-links {
-        display: none;
-        flex-direction: column;
-        background-color: rgb(55, 98, 158);
-        width: 100%;
-        position: absolute;
-        top: 44px;
-        left: 0;
-    }
-
-    .nav-links.active {
-        display: flex;
-    }
-
-    .toggle-button {
-        display: block;
-        position: absolute;
-        top: 10px;
-        right: 10px;
-        cursor: pointer;
-    }
-
-    .toggle-button span {
-        display: block;
-        width: 25px;
-        height: 3px;
-        margin: 5px;
-        background-color: white;
-    }
-
-    .profile-menu {
-        width: 100%;
-    }
-
-    .dropdown-menu {
-        width: 100%;
-        left: 0;
-        top: 44px;
-        right: auto;
-    }
+.furni-cart-icon:hover {
+    color: var(--primary-color);
 }

@@ -1,35 +1,51 @@
-/* SignIn.css */
-.signin-background {
-    background-image: url('background.jpg');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    height: 98vh;
+.furni-auth-wrapper {
     display: flex;
     justify-content: center;
     align-items: center;
+    min-height: 80vh;
+    background-color: var(--background-color);
 }
 
-.signin-container {
-    background: rgba(255, 255, 255, 0.8); /* White background with transparency */
-    padding: 20px;
+.furni-auth-card {
+    background-color: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 450px;
+}
+
+.furni-auth-title {
+    color: var(--primary-color);
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+.furni-input {
+    border: 2px solid #eee;
+    padding: 10px;
     border-radius: 8px;
-    height: 500px;
-    width: 500px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-}
-@media (max-width: 768px) {
-    .signin-container {
-        width: 90%; /* Width adjustment for smaller screens */
-        padding: 30px; /* Adjusted padding */
-    }
+    transition: border-color 0.3s ease;
 }
 
-/* For extra small devices like phones */
-@media (max-width: 480px) {
-    .signin-container {
-        width: 95%; /* Almost full width for extra small screens */
-        padding: 20px; /* Smaller padding for phones */
-    }
+.furni-input:focus {
+    border-color: var(--secondary-color);
+    box-shadow: none;
+}
+
+.furni-link-text {
+    color: var(--primary-color);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.furni-link-danger {
+    color: #e74c3c;
+    text-decoration: none;
+    font-size: 0.9em;
+}
+
+.form-label {
+    font-weight: 500;
+    color: #555;
 }

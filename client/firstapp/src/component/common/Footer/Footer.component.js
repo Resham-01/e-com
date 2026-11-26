@@ -10,8 +10,8 @@ export const Footer = (props) => {
             <div className="container p-4">
                 <div className="row">
                     <div className="col-lg-6 col-md-12 mb-4 mb-md-0">
-                        <h5 className="text-uppercase">E-Shop</h5>
-                        <p>Discover the best deals on your favorite products at E-Shop. Your satisfaction is our priority.</p>
+                        <h5 className="text-uppercase fw-bold">Aura</h5>
+                        <p>Curating objects that bring meaning and beauty to your modern living space.</p>
                     </div>
                     <div className="col-lg-3 col-md-6 mb-4 mb-md-0 quick-links">
                         <h5 className="text-uppercase">Quick Links</h5>

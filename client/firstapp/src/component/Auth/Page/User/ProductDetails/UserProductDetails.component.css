@@ -1,0 +1,20 @@
+.user-product-details {
+    min-height: 100vh;
+}
+
+.user-product-details .card-img-wrapper {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+}
+
+.user-product-details .price-tag {
+    font-weight: 700;
+    font-size: 2.5rem;
+    color: var(--furni-primary);
+}
+
+/* Ensure consistent button sizing */
+.user-product-details .actions-section .btn {
+    font-size: 1.1rem;
+    font-weight: 500;
+}

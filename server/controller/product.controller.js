@@ -1,3 +1,4 @@
+const mongoose = require("mongoose")
 const productModel = require("../model/product.module")
 
 
@@ -7,7 +8,8 @@ function map_product_request(requestData, product) {
         product.product_name = requestData.product_name
     }
     if (requestData.product_category) {
-        product.product_category = requestData.product_category
+        const category = requestData.product_category
+        product.product_category = category._id || category
     }
     if (requestData.product_price) {
         product.product_price = requestData.product_price
@@ -27,34 +29,44 @@ function map_product_request(requestData, product) {
     if (requestData.product_model) {
         product.product_model = requestData.product_model
     }
-    if (requestData.product_tag) {
-        product.product_tag = requestData.product_tag.split(',')
+    if (requestData.stock !== undefined && requestData.stock !== "") {
+        product.stock = Math.max(0, Number(requestData.stock) || 0)
     }
-    if (requestData.warrentyStatus) {
-        product.warrentyStatus = requestData.warrentyStatus
+    if (requestData.isAvailable !== undefined) {
+        product.isAvailable = requestData.isAvailable === true || requestData.isAvailable === "true"
+    }
+    if (requestData.product_tag) {
+        product.product_tag = Array.isArray(requestData.product_tag)
+            ? requestData.product_tag
+            : requestData.product_tag.split(',').map(tag => tag.trim()).filter(Boolean)
+    }
+    if (requestData.warrentyStatus !== undefined) {
+        product.warrentyStatus = requestData.warrentyStatus === true || requestData.warrentyStatus === "true"
     }
     if (requestData.warrentyPeriod) {
         product.warrentyPeriod = requestData.warrentyPeriod
     }
 
     if (requestData.discountedItem || requestData.discountedType || requestData.discountedValue) {
-        if (!product.product_discount) {
-            product.product_discount = {}
-        }
-        if (requestData.discountedItem) {
-            product.product_discount.discountedItem = requestData.discountedItem
-        }
+        const discountedItem = requestData.discountedItem === true || requestData.discountedItem === "true"
+        const discount = product.product_discount || {}
+        discount.discountedItem = discountedItem
 
-        if (requestData.discountedType) {
-            product.product_discount.discountedType = requestData.discountedType
+        if (discountedItem && requestData.discountedType) {
+            discount.discountedType = requestData.discountedType
+        } else if (!discountedItem) {
+            delete discount.discountedType
         }
-        if (requestData.discountedValue) {
-            product.product_discount.discountedValue = requestData.discountedValue
+        if (discountedItem && requestData.discountedValue) {
+            discount.discountedValue = requestData.discountedValue
+        } else if (!discountedItem) {
+            delete discount.discountedValue
         }
+        product.product_discount = discount
     }
 
     if (requestData.vendor) {
-        product.vendor = requestData.vendor
+        product.vendor = requestData.vendor._id || requestData.vendor
     }
     if (requestData.product_img) {
         product.product_img = requestData.product_img
@@ -95,43 +107,39 @@ exports.addProduct = async (req, res, next) => {
 
 
 exports.viewProduct = async (req, res, next) => {
-    var product = await productModel.find()
-        .populate("vendor", {
-            userName: 1,
-            email: 1
-        })
-        .populate("product_category", "category_name")
-    if (!product) {
-        return next({
-            msg: "something went to wrong",
-            status: 400
-        })
+    try {
+        const product = await productModel.find()
+            .populate("vendor", {
+                userName: 1,
+                email: 1
+            })
+            .populate("product_category", "category_name")
+        res.json(product)
+    } catch (err) {
+        return next(err)
     }
-    if (product == null) {
-        return next({
-            msg: "empty product",
-            status: 400
-        })
-    }
-
-    res.json(product)
 }
 
 exports.productDetails = async (req, res, next) => {
-    var product = await productModel.findById(req.params.product_id)
-    if (!product) {
-        return next({
-            msg: "something went to wrong",
-            status: 400
-        })
+    try {
+        if (!mongoose.Types.ObjectId.isValid(req.params.product_id)) {
+            return next({
+                msg: "invalid product id",
+                status: 400
+            })
+        }
+        const product = await productModel.findById(req.params.product_id)
+            .populate("product_category", "category_name")
+        if (!product) {
+            return next({
+                msg: "product not found",
+                status: 404
+            })
+        }
+        res.json(product)
+    } catch (err) {
+        return next(err)
     }
-    if (product == null) {
-        return next({
-            msg: "empty product",
-            status: 400
-        })
-    }
-    res.json(product)
 }
 
 
@@ -237,24 +245,28 @@ exports.updateProduct = (req, res, next) => {
 
 
 exports.deleteProduct = async (req, res, next) => {
-    var product = await productModel.findByIdAndDelete(req.params.product_id)
-    if (!product) {
-        return next({
-            msg: "something went to wrong",
-            status: 400
+    try {
+        if (!mongoose.Types.ObjectId.isValid(req.params.product_id)) {
+            return next({
+                msg: "invalid product id",
+                status: 400
+            })
+        }
+        const product = await productModel.findByIdAndDelete(req.params.product_id)
+        if (!product) {
+            return next({
+                msg: "product not found",
+                status: 404
+            })
+        }
+        res.json({
+            deleteProduct: product,
+            msg: "product deleted successfully",
+            status: 200
         })
+    } catch (err) {
+        return next(err)
     }
-    if (product == null) {
-        return next({
-            msg: "product already deleted",
-            status: 400
-        })
-    }
-    res.json({
-        deleteProduct: product,
-        msg: "product deleted successfully",
-        status: 200
-    })
 }
 
 

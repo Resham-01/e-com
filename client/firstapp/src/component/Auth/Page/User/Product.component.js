@@ -1,8 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { Button } from '../../../common/Button/Button.component';
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import httpClient from './../../../utility/httpClient';
 import { Footer } from '../../../common/Footer/Footer.component';
+import { ProductDetailCard } from '../../../common/ProductDetailCard/ProductDetailCard.component';
+import { ProductRating } from '../../../common/ProductRating/ProductRating.component';
+import { isAuthenticated } from '../../../utility/isAuthenticated';
+import { toast } from 'react-toastify';
 import './Product.component.css';
 
 const IMG_URL = 'http://localhost:8000/file/images';
@@ -10,8 +13,10 @@ const IMG_URL = 'http://localhost:8000/file/images';
 export const Product = () => {
     // const { productId } = useParams();
     const [products, setProducts] = useState(null);
-    const [quantity, setQuantity] = useState(1);
-    // const [isAddingToCart, setIsAddingToCart] = useState(false);
+    const [addingToCart, setAddingToCart] = useState({});
+    const [selectedProduct, setSelectedProduct] = useState(null);
+    const navigate = useNavigate();
+    const user = isAuthenticated();
 
     useEffect(() => {
         const fetchProduct = async () => {
@@ -26,90 +31,153 @@ export const Product = () => {
         fetchProduct();
     }, []);
 
-    // const handleAddToCart = () => {
-    //     setIsAddingToCart(true);
-    //     // Simulating a call to the backend to add the product to the cart
-    //     setTimeout(() => {
-    //         console.log(`Added ${quantity} of ${product.product_name} to cart.`);
-    //         setIsAddingToCart(false);
-    //     }, 1000);
-    // };
+    const handleAddToCart = async (productId, goToCheckout = false) => {
+        if (!user) {
+            toast.error('Please login to add items to cart');
+            navigate('/login');
+            return;
+        }
 
-    if (!products) {
-        return (
-            <div className="product-page container fade-in">
-                <h2>Product not found</h2>
-                <p>We couldn't find the product you're looking for. Please go back to the <Link to="/" className="text-primary">Home Page</Link>.</p>
-            </div>
-        );
-    }
+        setAddingToCart(pre => ({ ...pre, [productId]: true }));
+        try {
+            await httpClient.POST('/cart/add', {
+                productId,
+                quantity: 1
+            }, true);
+            window.dispatchEvent(new Event('cartChanged'));
+            toast.success('Product added to cart!');
+            if (goToCheckout) {
+                navigate('/checkout');
+            }
+        } catch (error) {
+            toast.error(error.response?.data?.msg || error.response?.data?.err || 'Failed to add to cart');
+        } finally {
+            setAddingToCart(pre => ({ ...pre, [productId]: false }));
+        }
+    };
+
+    const [searchTerm, setSearchTerm] = useState("");
+
+    // ... (existing useEffect) ...
+
+    const filteredProducts = Array.isArray(products)
+        ? products.filter(product =>
+            (product.product_name || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
+            (product.product_description || '').toLowerCase().includes(searchTerm.toLowerCase())
+        )
+        : [];
 
     return (
-        <div className="product-page container fade-in">
-            <div className="row">
-                <div className="col-md-6">
-                    {/* <img src={`http://localhost:8000${product.product_img?.[0]}`} alt={product.product_name} className="img-fluid bounce-in" /> */}
-                </div>
-                <div className="col-md-6">
-                    <h1>{products.product_name}</h1>
-                    <p className="price">${products.product_price}</p>
-                    <p>{products.product_description}</p>
-                    <div className="quantity">
-                        <label htmlFor="quantity">Quantity:</label>
-                        <input
-                            type="number"
-                            id="quantity"
-                            name="quantity"
-                            value={quantity}
-                            onChange={(e) => setQuantity(e.target.value)}
-                            min="1"
-                        />
+        <div className="product-page furni-home fade-in">
+            <div className="container py-5">
+                <h2 className="furni-title text-center mb-4">Our Collection</h2>
+
+                {/* Search Bar */}
+                <div className="row justify-content-center mb-5">
+                    <div className="col-md-6">
+                        <div className="input-group">
+                            <span className="input-group-text bg-white border-end-0">
+                                <i className="bi bi-search text-muted"></i>
+                            </span>
+                            <input
+                                type="text"
+                                className="form-control furni-input border-start-0 ps-0"
+                                placeholder="Search furniture..."
+                                value={searchTerm}
+                                onChange={(e) => setSearchTerm(e.target.value)}
+                            />
+                        </div>
                     </div>
-                    <Button
-                        enabledLabel="Add to Cart"
-                        disabledLabel="Adding to Cart..."
-                        // isSubmitting={isAddingToCart}
-                        isValidForm={true}
-                        // onClick={handleAddToCart}
-                    />
                 </div>
-            </div>
 
-            <div className="container m-5">
-                <div className="row">
-                {products.map((product) => {
-                        // Get the first image from the product_img array
-                        const firstImage = product.product_img?.[0];
+                {(!filteredProducts || filteredProducts.length === 0) ? (
+                    <div className="text-center py-5">
+                        <p className="lead">No products found matching "{searchTerm}".</p>
+                    </div>
+                ) : (
+                    <div className="row g-4">
+                        {filteredProducts.map((product) => {
+                            // Get the first image from the product_img array
+                            const firstImage = product.product_img?.[0];
 
-                        return (
-                            <div className="col-lg-4 col-md-6 mb-4" key={product._id}>
-                                <div className="card">
-                                    {/* Render the first image if it exists */}
-                                    {firstImage ? (
-                                        <img
-                                            src={`${IMG_URL}/${firstImage}`}
-                                            className="card-img-top"
-                                            alt={product.product_name}
-                                        />
-                                    ) : (
-                                        <img
-                                            src="path/to/placeholder.jpg" // Placeholder image if no product_img
-                                            className="card-img-top"
-                                            alt="Placeholder"
-                                        />
-                                    )}
+                            return (
+                                <div className="col-lg-4 col-md-6" key={product._id}>
+                                    <div className="card furni-card h-100 shadow-sm border-0">
+                                        {/* Render the first image if it exists */}
+                                        <div className="card-img-wrapper position-relative overflow-hidden">
+                                            {firstImage ? (
+                                                <img
+                                                    src={`${IMG_URL}/${firstImage}`}
+                                                    className="card-img-top transition-transform"
+                                                    alt={product.product_name}
+                                                    style={{ height: '250px', objectFit: 'cover' }}
+                                                />
+                                            ) : (
+                                                <img
+                                                    src="https://via.placeholder.com/300" // Placeholder image if no product_img
+                                                    className="card-img-top"
+                                                    alt="Placeholder"
+                                                    style={{ height: '250px', objectFit: 'cover' }}
+                                                />
+                                            )}
+                                            <div className="card-overlay">
+                                                <span className="badge bg-furni-accent">{product.product_category?.category_name || 'Furniture'}</span>
+                                            </div>
+                                        </div>
 
-                                    <div className="card-body">
-                                        <h5 className="card-title">{product.product_name}</h5>
-                                        <p className="card-text">${product.product_price?.toFixed(2)}</p>
-                                        <button className="btn btn-primary">Add to Cart</button>
+                                        <div className="card-body d-flex flex-column">
+                                            <h5 className="card-title fw-bold text-dark">{product.product_name}</h5>
+                                            <p className="card-text text-muted small flex-grow-1">
+                                                {product.product_description
+                                                    ? (product.product_description.length > 60 ? product.product_description.substring(0, 60) + '...' : product.product_description)
+                                                    : 'No description available'}
+                                            </p>
+
+                                            <div className="d-flex justify-content-between align-items-center mb-2">
+                                                <span className="price-tag fs-5 fw-bold text-furni-primary">${product.product_price?.toFixed(2)}</span>
+                                                <small className={product.isAvailable === false ? "text-danger" : "text-success"}>
+                                                    {product.isAvailable === false ? 'Unavailable' : (product.stock > 0 ? `In Stock (${product.stock})` : 'Available')}
+                                                </small>
+                                            </div>
+                                            <ProductRating value={product.averageRating} />
+
+                                            <div className="d-grid gap-2 mt-3">
+                                                <button
+                                                    className="btn furni-btn"
+                                                    onClick={() => handleAddToCart(product._id)}
+                                                    disabled={addingToCart[product._id] || product.isAvailable === false}
+                                                >
+                                                    {addingToCart[product._id] ? 'Adding...' : 'Add to Cart'}
+                                                </button>
+                                                <button
+                                                    className="btn furni-btn-outline"
+                                                    onClick={() => handleAddToCart(product._id, true)}
+                                                    disabled={product.isAvailable === false}
+                                                >
+                                                    Buy Now
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    className="btn btn-link furni-link-text"
+                                                    onClick={() => setSelectedProduct(product)}
+                                                >
+                                                    View Details
+                                                </button>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                        );
-                    })}
-                </div>
+                            );
+                        })}
+                    </div>
+                )}
             </div>
+            {selectedProduct && (
+                <ProductDetailCard
+                    product={selectedProduct}
+                    onClose={() => setSelectedProduct(null)}
+                />
+            )}
             <Footer />
         </div>
     );
