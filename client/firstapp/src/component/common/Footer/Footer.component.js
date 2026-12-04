@@ -10,8 +10,8 @@ export const Footer = (props) => {
             <div className="container p-4">
                 <div className="row">
                     <div className="col-lg-6 col-md-12 mb-4 mb-md-0">
-                        <h5 className="text-uppercase fw-bold">Aura</h5>
-                        <p>Curating objects that bring meaning and beauty to your modern living space.</p>
+                        <h5 className="text-uppercase fw-bold">e-shop</h5>
+                        <p>Your destination for everyday essentials, curated collections, and unbeatable deals.</p>
                     </div>
                     <div className="col-lg-3 col-md-6 mb-4 mb-md-0 quick-links">
                         <h5 className="text-uppercase">Quick Links</h5>
@@ -20,13 +20,10 @@ export const Footer = (props) => {
                                 <Link to="/" className="text-dark">Home</Link>
                             </li>
                             <li>
-                                <Link to="/shop" className="text-dark">Shop</Link>
+                                <Link to="/product" className="text-dark">Shop</Link>
                             </li>
                             <li>
-                                <Link to="/about" className="text-dark">About</Link>
-                            </li>
-                            <li>
-                                <Link to="/contact" className="text-dark">Contact</Link>
+                                <Link to="/aboutus" className="text-dark">About</Link>
                             </li>
                         </ul>
                     </div>
@@ -50,7 +47,7 @@ export const Footer = (props) => {
                 </div>
             </div>
             <div className="text-center p-3 bg-dark text-light">
-                © 2024 E-Shop. All rights reserved.
+                © {new Date().getFullYear()} e-shop. All rights reserved.
             </div>
         </footer>
     );

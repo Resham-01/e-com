@@ -1,51 +1,57 @@
 .furni-auth-wrapper {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 80vh;
-    background-color: var(--background-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  padding: 2rem 1rem;
+  background-color: var(--background-color);
+  background-image: radial-gradient(circle at 20% 10%, rgba(37, 99, 235, 0.08), transparent 35%),
+    radial-gradient(circle at 80% 90%, rgba(14, 165, 233, 0.08), transparent 35%);
 }
 
 .furni-auth-card {
-    background-color: white;
-    padding: 40px;
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-    width: 100%;
-    max-width: 450px;
+  position: relative;
+  background-color: var(--card-bg);
+  padding: 40px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(37, 99, 235, 0.12);
+  border-top: 4px solid var(--primary-color);
+  box-shadow: var(--shadow-md);
+  width: 100%;
+  max-width: 450px;
 }
 
 .furni-auth-title {
-    color: var(--primary-color);
-    font-weight: 700;
-    margin-bottom: 30px;
+  color: var(--primary-color);
+  font-weight: 700;
+  margin-bottom: 30px;
 }
 
 .furni-input {
-    border: 2px solid #eee;
-    padding: 10px;
-    border-radius: 8px;
-    transition: border-color 0.3s ease;
+  border: 1px solid #cbd5e1;
+  padding: 10px 12px;
+  border-radius: 10px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .furni-input:focus {
-    border-color: var(--secondary-color);
-    box-shadow: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.18);
 }
 
 .furni-link-text {
-    color: var(--primary-color);
-    font-weight: 600;
-    text-decoration: none;
+  color: var(--primary-color);
+  font-weight: 600;
+  text-decoration: none;
 }
 
 .furni-link-danger {
-    color: #e74c3c;
-    text-decoration: none;
-    font-size: 0.9em;
+  color: #dc2626;
+  text-decoration: none;
+  font-size: 0.9em;
 }
 
 .form-label {
-    font-weight: 500;
-    color: #555;
+  font-weight: 600;
+  color: #334155;
 }

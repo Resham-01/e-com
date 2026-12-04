@@ -1,15 +1,50 @@
 :root {
-  --primary-color: #8B5E3C;
-  /* Warm Wood */
-  --secondary-color: #9CAF88;
-  /* Sage Green */
-  --accent-color: #D4A373;
-  /* Light Wood */
-  --background-color: #FAF9F6;
-  /* Cream */
-  --text-color: #333333;
-  /* Dark Gray */
-  --light-text: #F0F0F0;
-  --card-bg: #FFFFFF;
+  --primary-color: #2563eb;
+  --primary-dark: #1d4ed8;
+  --secondary-color: #0ea5e9;
+  --accent-color: #f97316;
+  --background-color: #f8fafc;
+  --text-color: #0f172a;
+  --light-text: #f1f5f9;
+  --card-bg: #ffffff;
   --font-main: 'Poppins', sans-serif;
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 14px 35px rgba(15, 23, 42, 0.1);
+  --radius: 14px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--text-color);
+}
+
+a {
+  color: var(--primary-color);
+}
+
+::selection {
+  background: rgba(37, 99, 235, 0.22);
+}
+
+.bg-furni-accent {
+  background-color: var(--accent-color) !important;
+  color: #ffffff !important;
+}
+
+.text-furni-primary {
+  color: var(--primary-color) !important;
+}
+
+.furni-title {
+  color: var(--text-color);
+  font-weight: 700;
+}
+
+.btn:focus,
+.form-control:focus {
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.18) !important;
 }

@@ -3,8 +3,8 @@
     top: 0;
     height: 10vh; /* Full height of the viewport */
     overflow-y: auto; /* Enable scrolling if content exceeds viewport height */
-    background-color: #17a2b8; /* Example background color */
-    color: white; /* Example text color */
+    background-color: var(--primary-color);
+    color: white;
     z-index: 1; /* Ensure it stays above other content */
 }
 
@@ -19,7 +19,7 @@
 }
 
 .sidebar a:hover {
-    color: aqua;
+    color: #bfdbfe;
 }
 
 .rotate-icon {

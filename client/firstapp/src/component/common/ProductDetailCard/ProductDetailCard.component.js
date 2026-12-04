@@ -100,7 +100,7 @@ export const ProductDetailCard = ({ product, onClose }) => {
                     </div>
                     <div className="col-md-7 product-modal-body">
                         <span className="badge bg-furni-accent mb-2">
-                            {details.product_category?.category_name || 'Furniture'}
+                            {details.product_category?.category_name || 'Product'}
                         </span>
                         <h2 className="furni-title mb-2">{details.product_name}</h2>
                         <div className="d-flex align-items-center gap-3 mb-2">

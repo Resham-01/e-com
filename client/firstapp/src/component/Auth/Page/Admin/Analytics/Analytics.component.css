@@ -87,7 +87,7 @@
 
 .status-count {
     font-weight: bold;
-    color: #007bff;
+    color: var(--primary-color);
     font-size: 1.2em;
 }
 
@@ -133,7 +133,7 @@
 
 .bar {
     width: 100%;
-    background: #007bff;
+    background: var(--primary-color);
     border-radius: 4px 4px 0 0;
     min-height: 5px;
     transition: all 0.3s;

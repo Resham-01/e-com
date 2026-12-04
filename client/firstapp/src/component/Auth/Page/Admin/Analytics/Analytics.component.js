@@ -78,6 +78,7 @@ export const Analytics = () => {
                         <span>Today: ${(analytics.revenue?.today || 0).toFixed(2)}</span>
                         <span>This Week: ${(analytics.revenue?.week || 0).toFixed(2)}</span>
                         <span>This Month: ${(analytics.revenue?.month || 0).toFixed(2)}</span>
+                        <span>Average Order: ${(analytics.revenue?.averageOrderValue || 0).toFixed(2)}</span>
                     </div>
                 </div>
 

@@ -1,62 +1,134 @@
 .furni-navbar {
-    background-color: var(--background-color) !important;
-    border-bottom: 1px solid #e0e0e0;
-    padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 1040;
+  background-color: rgba(255, 255, 255, 0.94) !important;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: var(--shadow-sm);
+  padding: 0.85rem 2rem;
+}
+
+.furni-navbar .dropdown-menu {
+  z-index: 1050;
+  margin-top: 0.5rem;
+  border: 1px solid rgba(37, 99, 235, 0.14);
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.furni-search {
+  min-width: 240px;
+}
+
+.furni-search .form-control {
+  border-color: rgba(37, 99, 235, 0.2);
+  border-radius: 20px 0 0 20px;
+  box-shadow: none;
+}
+
+.furni-search .form-control:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.15) !important;
+}
+
+@media (max-width: 991.98px) {
+  .furni-search {
+    min-width: 0;
+    margin-bottom: 0.75rem;
+  }
+
+  .furni-search .form-control {
+    border-radius: 20px;
+  }
 }
 
 .furni-brand {
-    font-size: 1.8rem;
-    font-weight: 700;
-    color: var(--primary-color) !important;
-    font-family: var(--font-main);
-    letter-spacing: 1px;
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--primary-color) !important;
+  font-family: var(--font-main);
+  letter-spacing: -0.5px;
 }
 
 .furni-link {
-    color: var(--text-color) !important;
-    font-weight: 500;
-    margin: 0 10px;
-    transition: color 0.3s ease;
+  position: relative;
+  color: var(--text-color) !important;
+  font-weight: 500;
+  margin: 0 10px;
+  transition: color 0.3s ease;
+}
+
+.furni-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background-color: var(--primary-color);
+  transition: width 0.25s ease;
 }
 
 .furni-link:hover,
 .furni-link.active {
-    color: var(--primary-color) !important;
+  color: var(--primary-color) !important;
+}
+
+.furni-link:hover::after,
+.furni-link.active::after {
+  width: 100%;
 }
 
 .furni-btn {
-    background-color: var(--primary-color);
-    color: white;
-    border: none;
-    border-radius: 25px;
-    padding: 8px 20px;
-    transition: background-color 0.3s ease;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 8px 20px;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
 }
 
 .furni-btn:hover {
-    background-color: #6d4a30;
-    /* Darker shade of primary */
-    color: white;
+  background-color: var(--primary-dark);
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
+}
+
+.furni-btn:disabled {
+  opacity: 0.65;
+  transform: none;
+  box-shadow: none;
 }
 
 .furni-btn-outline {
-    border: 2px solid var(--primary-color);
-    color: var(--primary-color);
-    border-radius: 25px;
-    padding: 6px 18px;
-    transition: all 0.3s ease;
+  border: 2px solid var(--primary-color);
+  color: var(--primary-color);
+  border-radius: 25px;
+  padding: 6px 18px;
+  font-weight: 500;
+  transition: all 0.3s ease;
 }
 
 .furni-btn-outline:hover {
-    background-color: var(--primary-color);
-    color: white;
+  background-color: var(--primary-color);
+  color: white;
+  transform: translateY(-1px);
 }
 
 .furni-cart-icon {
-    color: var(--text-color);
-    transition: color 0.3s;
+  color: var(--text-color);
+  transition: color 0.3s;
 }
 
 .furni-cart-icon:hover {
-    color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+.navbar-toggler {
+  border-color: rgba(37, 99, 235, 0.35);
 }

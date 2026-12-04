@@ -77,6 +77,7 @@ export const MyRoute = () => {
                 <Route path="/admin/product/delete/:product_id" element={<ProtectedRoute allowedRoles={['admin']}><DeleteProduct /></ProtectedRoute>} />
                 <Route path="/admin/product/update/:product_id" element={<ProtectedRoute allowedRoles={['admin']}><UpdateProduct /></ProtectedRoute>} />
                 <Route path="/admin/product/search" element={<ProtectedRoute allowedRoles={['admin']}><SearchProduct /></ProtectedRoute>} />
+                <Route path="/admin/order/:orderId" element={<ProtectedRoute allowedRoles={['admin']}><Receipt /></ProtectedRoute>} />
 
                 <Route path="/admin/profile" element={<ProtectedRoute allowedRoles={['admin']}><AdminDashboard /></ProtectedRoute>} />
 

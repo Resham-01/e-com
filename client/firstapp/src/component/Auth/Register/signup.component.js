@@ -4,7 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { Notify } from '../../utility/toaster';
 import httpClient from '../../utility/httpClient';
 import { ErrorHandler } from '../../utility/ErrorHandler';
-import "./Register.component.css"
+import "../Auth.css"
 
 
 const initialFormData = {
@@ -34,6 +34,7 @@ export const SignUp = (props) => {
     const [errors, setErrors] = useState(initialErrors)
     const [isSubmitting, setIsSubmitting] = useState(false)
     const [isValidForm, setIsValidForm] = useState(true)
+    const [showPassword, setShowPassword] = useState(false)
 
     const navigate = useNavigate()
 
@@ -173,114 +174,188 @@ export const SignUp = (props) => {
     };
 
     return (
-        <div className='furni-auth-wrapper'>
-            <div className='furni-auth-card mw-100' style={{ maxWidth: '600px' }}>
-                <h1 className='text-center furni-auth-title'>Register</h1>
-                <form onSubmit={handleSubmit}>
-                    <div className="mb-3">
-                        <label htmlFor='userName' className="form-label">Username</label>
-                        <input
-                            type='text'
-                            name="userName"
-                            value={formData.userName}
-                            className='form-control furni-input'
-                            onChange={handleChange}
-                        />
-                        {errors.userName && <div className="error text-danger small mt-1">{errors.userName}</div>}
+        <div className='auth-page'>
+            <div className='auth-shell auth-shell-wide'>
+                <aside className='auth-visual'>
+                    <span className='auth-orb auth-orb-1'></span>
+                    <span className='auth-orb auth-orb-2'></span>
+                    <span className='auth-orb auth-orb-3'></span>
+                    <div className='auth-visual-content'>
+                        <Link to='/' className='auth-brand'>
+                            <i className="bi bi-bag-heart-fill"></i> e-shop
+                        </Link>
+                        <h2 className='auth-visual-title'>Create your account</h2>
+                        <p className='auth-visual-text'>
+                            Join thousands of happy shoppers and unlock a smarter, faster way to shop online.
+                        </p>
+                        <ul className='auth-features'>
+                            <li><i className="bi bi-tag-fill"></i> Exclusive member-only deals</li>
+                            <li><i className="bi bi-box-seam"></i> Easy order tracking</li>
+                            <li><i className="bi bi-shield-lock-fill"></i> Safe &amp; secure checkout</li>
+                        </ul>
                     </div>
+                </aside>
 
-                    <div className="mb-3">
-                        <label htmlFor='email' className="form-label">Email Address</label>
-                        <input
-                            type='email'
-                            name="email"
-                            value={formData.email}
-                            className='form-control furni-input'
-                            onChange={handleChange}
-                        />
-                        {errors.email && <div className="error text-danger small mt-1">{errors.email}</div>}
+                <div className='auth-form-panel'>
+                    <div className='auth-form-inner'>
+                        <h1 className='auth-heading'>Register</h1>
+                        <p className='auth-sub'>Create your account in just a few steps.</p>
+
+                        <form onSubmit={handleSubmit} noValidate>
+                            <div className='auth-form-grid'>
+                                <div className='auth-field'>
+                                    <label htmlFor='userName' className='auth-label'>Username</label>
+                                    <div className='auth-input-wrap'>
+                                        <i className="bi bi-person auth-icon"></i>
+                                        <input
+                                            type='text'
+                                            id='userName'
+                                            name="userName"
+                                            value={formData.userName}
+                                            className='auth-input'
+                                            placeholder='e.g. johndoe'
+                                            onChange={handleChange}
+                                        />
+                                    </div>
+                                    {errors.userName && <div className='auth-error'><i className="bi bi-exclamation-circle"></i>{errors.userName}</div>}
+                                </div>
+
+                                <div className='auth-field'>
+                                    <label htmlFor='email' className='auth-label'>Email Address</label>
+                                    <div className='auth-input-wrap'>
+                                        <i className="bi bi-envelope auth-icon"></i>
+                                        <input
+                                            type='email'
+                                            id='email'
+                                            name="email"
+                                            value={formData.email}
+                                            className='auth-input'
+                                            placeholder='you@gmail.com'
+                                            onChange={handleChange}
+                                        />
+                                    </div>
+                                    {errors.email && <div className='auth-error'><i className="bi bi-exclamation-circle"></i>{errors.email}</div>}
+                                </div>
+                            </div>
+
+                            <div className='auth-field'>
+                                <label htmlFor='dob' className='auth-label'>Date Of Birth</label>
+                                <div className='auth-input-wrap'>
+                                    <i className="bi bi-calendar-event auth-icon"></i>
+                                    <input
+                                        type='date'
+                                        id='dob'
+                                        name="dob"
+                                        value={formData.dob}
+                                        className='auth-input'
+                                        onChange={handleChange}
+                                    />
+                                </div>
+                                {errors.dob && <div className='auth-error'><i className="bi bi-exclamation-circle"></i>{errors.dob}</div>}
+                            </div>
+
+                            <div className='auth-field'>
+                                <label htmlFor='temporaryAddress' className='auth-label'>Temporary Address</label>
+                                <div className='auth-input-wrap'>
+                                    <i className="bi bi-geo-alt auth-icon"></i>
+                                    <input
+                                        type='text'
+                                        id='temporaryAddress'
+                                        name="temporaryAddress"
+                                        value={formData.temporaryAddress}
+                                        className='auth-input'
+                                        onChange={handleChange}
+                                        placeholder="Enter address or use live location"
+                                    />
+                                </div>
+                                <button
+                                    type="button"
+                                    className='auth-location-btn'
+                                    onClick={handleLocation}
+                                    title="Get Live Location"
+                                >
+                                    <i className="bi bi-crosshair"></i> Use My Location
+                                </button>
+                                {errors.temporaryAddress && <div className='auth-error'><i className="bi bi-exclamation-circle"></i>{errors.temporaryAddress}</div>}
+                            </div>
+
+                            <div className='auth-field'>
+                                <label htmlFor='permanentAddress' className='auth-label'>Permanent Address</label>
+                                <div className='auth-input-wrap'>
+                                    <i className="bi bi-house-door auth-icon"></i>
+                                    <input
+                                        type='text'
+                                        id='permanentAddress'
+                                        name="permanentAddress"
+                                        value={formData.permanentAddress}
+                                        className='auth-input'
+                                        onChange={handleChange}
+                                        placeholder='Enter your permanent address'
+                                    />
+                                </div>
+                                {errors.permanentAddress && <div className='auth-error'><i className="bi bi-exclamation-circle"></i>{errors.permanentAddress}</div>}
+                            </div>
+
+                            <div className='auth-form-grid'>
+                                <div className='auth-field'>
+                                    <label htmlFor='password' className='auth-label'>New Password</label>
+                                    <div className='auth-input-wrap'>
+                                        <i className="bi bi-lock auth-icon"></i>
+                                        <input
+                                            type={showPassword ? 'text' : 'password'}
+                                            id='password'
+                                            name='password'
+                                            value={formData.password}
+                                            className='auth-input has-toggle'
+                                            placeholder='Create a password'
+                                            onChange={handleChange}
+                                        />
+                                        <button
+                                            type='button'
+                                            className='auth-password-toggle'
+                                            onClick={() => setShowPassword(prev => !prev)}
+                                            aria-label={showPassword ? 'Hide password' : 'Show password'}
+                                        >
+                                            <i className={`bi ${showPassword ? 'bi-eye-slash' : 'bi-eye'}`}></i>
+                                        </button>
+                                    </div>
+                                    {errors.password && <div className='auth-error'><i className="bi bi-exclamation-circle"></i>{errors.password}</div>}
+                                </div>
+
+                                <div className='auth-field'>
+                                    <label htmlFor='confirmpassword' className='auth-label'>Confirm Password</label>
+                                    <div className='auth-input-wrap'>
+                                        <i className="bi bi-shield-lock auth-icon"></i>
+                                        <input
+                                            type={showPassword ? 'text' : 'password'}
+                                            id='confirmpassword'
+                                            name='confirmpassword'
+                                            value={formData.confirmpassword}
+                                            className='auth-input'
+                                            placeholder='Re-enter your password'
+                                            onChange={handleChange}
+                                        />
+                                    </div>
+                                    {errors.confirmpassword && <div className='auth-error'><i className="bi bi-exclamation-circle"></i>{errors.confirmpassword}</div>}
+                                </div>
+                            </div>
+
+                            <div className='mt-2'>
+                                <Button
+                                    enabledLabel="Register"
+                                    disabledLabel="Registering..."
+                                    isSubmitting={isSubmitting}
+                                    isValidForm={isValidForm}
+                                    className="btn auth-submit"
+                                ></Button>
+                            </div>
+
+                            <p className='auth-switch'>
+                                Already have an account? <Link to={"/login"} className='auth-link'>Log in</Link>
+                            </p>
+                        </form>
                     </div>
-
-                    <div className="mb-3">
-                        <label htmlFor='dob' className="form-label">Date Of Birth</label>
-                        <input
-                            type='date'
-                            name="dob"
-                            value={formData.dob}
-                            className='form-control furni-input'
-                            onChange={handleChange}
-                        />
-                        {errors.dob && <div className="error text-danger small mt-1">{errors.dob}</div>}
-                    </div>
-
-                    <div className="mb-3">
-                        <label htmlFor='temporaryAddress' className="form-label">Temporary Address</label>
-                        <div className="input-group">
-                            <input
-                                type='text'
-                                name="temporaryAddress"
-                                value={formData.temporaryAddress}
-                                className='form-control furni-input'
-                                onChange={handleChange}
-                                placeholder="Enter address or use live location"
-                            />
-                            <button
-                                type="button"
-                                className="btn btn-outline-secondary"
-                                onClick={handleLocation}
-                                title="Get Live Location"
-                            >
-                                <i className="bi bi-geo-alt-fill"></i> Use My Location
-                            </button>
-                        </div>
-                        {errors.temporaryAddress && <div className="error text-danger small mt-1">{errors.temporaryAddress}</div>}
-                    </div>
-
-                    <div className="mb-3">
-                        <label htmlFor='permanentAddress' className="form-label">Permanent Address</label>
-                        <input
-                            type='text'
-                            name="permanentAddress"
-                            value={formData.permanentAddress}
-                            className='form-control furni-input'
-                            onChange={handleChange}
-                        />
-                        {errors.permanentAddress && <div className="error text-danger small mt-1">{errors.permanentAddress}</div>}
-                    </div>
-
-                    <div className="mb-3">
-                        <label htmlFor='password' className="form-label">New Password</label>
-                        <input
-                            type='password'
-                            name='password'
-                            value={formData.password}
-                            className='form-control furni-input'
-                            onChange={handleChange}
-                        />
-                        {errors.password && <div className="error text-danger small mt-1">{errors.password}</div>}
-                    </div>
-
-                    <div className="mb-4">
-                        <label htmlFor='confirmpassword' className="form-label">Confirm Password</label>
-                        <input
-                            type='password'
-                            name='confirmpassword'
-                            value={formData.confirmpassword}
-                            className='form-control furni-input'
-                            onChange={handleChange}
-                        />
-                        {errors.confirmpassword && <div className="error text-danger small mt-1">{errors.confirmpassword}</div>}
-                    </div>
-
-                    <Button
-                        enabledLabel="Register"
-                        // disabledLabel="Registering..."
-                        isSubmitting={isSubmitting}
-                        isValidForm={isValidForm}
-                        className="btn furni-btn w-100"
-                    ></Button>
-                    <p className="mt-3 text-center">Already have an account? <Link to={"/login"} className='furni-link-text'>Login</Link></p>
-                </form>
+                </div>
             </div>
         </div>
     )

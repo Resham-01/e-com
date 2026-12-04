@@ -25,9 +25,9 @@ export const Sidebar = () => {
                         </button>
                         <div className={`collapse ms-5 ${activeSection === 'home' ? 'show' : ''}`}>
                             <ul className="btn-toggle-nav list-unstyled fw-normal pb-1 small">
-                                <li><Link to="#" className="link-body-emphasis d-inline-flex text-decoration-none rounded">Overview</Link></li>
-                                <li><Link to="#" className="link-body-emphasis d-inline-flex text-decoration-none rounded">Updates</Link></li>
-                                <li><Link to="#" className="link-body-emphasis d-inline-flex text-decoration-none rounded">Reports</Link></li>
+                                <li><Link to="/admin/dashboard" className="link-body-emphasis d-inline-flex text-decoration-none rounded">Overview</Link></li>
+                                <li><Link to="/admin/product/view" className="link-body-emphasis d-inline-flex text-decoration-none rounded">Products</Link></li>
+                                <li><Link to="/admin/dashboard#orders-section" className="link-body-emphasis d-inline-flex text-decoration-none rounded">Orders</Link></li>
                             </ul>
                         </div>
                     </li>
@@ -39,10 +39,9 @@ export const Sidebar = () => {
                         </button>
                         <div className={`collapse ms-5 ${activeSection === 'dashboard' ? 'show' : ''}`}>
                             <ul className="btn-toggle-nav list-unstyled fw-normal pb-1 small">
-                                <li><Link to="#" className="link-body-emphasis d-inline-flex text-decoration-none rounded">Overview</Link></li>
-                                <li><Link to="#" className="link-body-emphasis d-inline-flex text-decoration-none rounded">Weekly</Link></li>
-                                <li><Link to="#" className="link-body-emphasis d-inline-flex text-decoration-none rounded">Monthly</Link></li>
-                                <li><Link to="#" className="link-body-emphasis d-inline-flex text-decoration-none rounded">Annually</Link></li>
+                                <li><Link to="/admin/dashboard" className="link-body-emphasis d-inline-flex text-decoration-none rounded">Overview</Link></li>
+                                <li><Link to="/admin/dashboard" className="link-body-emphasis d-inline-flex text-decoration-none rounded">Sales & Reports</Link></li>
+                                <li><Link to="/admin/dashboard#orders-section" className="link-body-emphasis d-inline-flex text-decoration-none rounded">Order Management</Link></li>
                             </ul>
                         </div>
                     </li>
@@ -92,14 +91,13 @@ export const Sidebar = () => {
                         <button className="btn btn-toggle d-inline-flex align-items-center rounded border-0"
                             onClick={() => handleCollapseToggle('account')}>
                             <i className={`bi bi-chevron-right rotate-icon ${activeSection === 'account' ? 'expanded' : 'collapsed'}`}></i>
-                            Statistics
+                            Orders & Stats
                         </button>
                         <div className={`collapse ms-5 ${activeSection === 'account' ? 'show' : ''}`}>
                             <ul className="btn-toggle-nav list-unstyled fw-normal pb-1 small">
-                                <li><Link to="#" className="link-body-emphasis d-inline-flex text-decoration-none rounded">New...</Link></li>
-                                <li><Link to="#" className="link-body-emphasis d-inline-flex text-decoration-none rounded">Profile</Link></li>
-                                <li><Link to="#" className="link-body-emphasis d-inline-flex text-decoration-none rounded">Settings</Link></li>
-                                <li><Link to="#" className="link-body-emphasis d-inline-flex text-decoration-none rounded">Sign out</Link></li>
+                                <li><Link to="/admin/dashboard" className="link-body-emphasis d-inline-flex text-decoration-none rounded">Overview</Link></li>
+                                <li><Link to="/admin/dashboard#orders-section" className="link-body-emphasis d-inline-flex text-decoration-none rounded">Recent Orders</Link></li>
+                                <li><Link to="/admin/product/view" className="link-body-emphasis d-inline-flex text-decoration-none rounded">Low Stock</Link></li>
                             </ul>
                         </div>
                     </li>

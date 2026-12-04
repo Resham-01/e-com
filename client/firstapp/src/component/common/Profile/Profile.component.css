@@ -8,14 +8,12 @@
   background-color: white;
   border-radius: 12px;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  border: 1px solid rgba(139, 94, 60, 0.2);
-  /* Warm wood light border */
+  border: 1px solid rgba(37, 99, 235, 0.14);
   overflow: hidden;
 }
 
 .furni-profile-header {
-  background-color: var(--secondary-color);
-  /* Sage Green */
+  background: linear-gradient(120deg, var(--primary-color), var(--secondary-color));
   height: 120px;
 }
 
@@ -43,7 +41,7 @@
 }
 
 .furni-profile-role {
-  color: var(--accent-color);
+  color: var(--secondary-color);
   font-weight: 500;
   text-transform: uppercase;
   font-size: 0.85rem;
@@ -90,4 +88,9 @@
   gap: 10px;
   justify-content: flex-end;
   margin-top: 2rem;
+}
+
+.furni-profile-page {
+  width: 100%;
+  min-height: 80vh;
 }

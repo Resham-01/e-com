@@ -1,5 +1,8 @@
 const mongoose = require("mongoose")
 const productModel = require("../model/product.module")
+const categoryModel = require("../model/category.model")
+
+const escapeRegex = (value) => String(value || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 
 function map_product_request(requestData, product) {
@@ -270,73 +273,99 @@ exports.deleteProduct = async (req, res, next) => {
 }
 
 
+exports.searchProducts = async (req, res, next) => {
+    try {
+        const q = String(req.query.q || '').trim()
+        const populate = query => query
+            .populate("product_category", "category_name")
+            .populate("vendor", "userName email")
+
+        if (!q) {
+            const products = await populate(productModel.find())
+            return res.json(products)
+        }
+
+        const pattern = escapeRegex(q)
+        const categories = await categoryModel
+            .find({ category_name: { $regex: pattern, $options: "i" } })
+            .select("_id")
+        const categoryIds = categories.map(category => category._id)
+
+        const orConditions = [
+            { product_name: { $regex: pattern, $options: "i" } },
+            { product_description: { $regex: pattern, $options: "i" } },
+            { product_model: { $regex: pattern, $options: "i" } },
+            { productColor: { $regex: pattern, $options: "i" } },
+            { product_tag: { $regex: pattern, $options: "i" } }
+        ]
+
+        if (categoryIds.length) {
+            orConditions.push({ product_category: { $in: categoryIds } })
+        }
+
+        const products = await populate(productModel.find({ $or: orConditions }))
+        res.json(products)
+    } catch (err) {
+        return next(err)
+    }
+}
+
 exports.searchProduct = async (req, res, next) => {
-    var data = req.body;
-    
-    var searchCondition = {}
+    try {
+        const data = req.body || {}
+        const searchCondition = {}
 
-    map_product_request(req.body, searchCondition)
-    if (data.minPrice) {
-        searchCondition.product_price = {
-            $gte: data.minPrice
+        const categoryValue = data.category || data.product_category
+        const categoryName = typeof categoryValue === "string"
+            ? categoryValue
+            : categoryValue?.category_name
+
+        if (categoryName) {
+            const categories = await categoryModel
+                .find({ category_name: { $regex: escapeRegex(categoryName), $options: "i" } })
+                .select("_id")
+            searchCondition.product_category = { $in: categories.map(category => category._id) }
+        } else if (categoryValue) {
+            searchCondition.product_category = categoryValue._id || categoryValue
         }
-    }
 
-    if (data.color) {
-        searchCondition.productColor = data.color;
-    }
-
-    if (data.maxPrice) {
-        searchCondition.product_price = {
-            $lte: data.maxPrice
+        if (data.product_name) {
+            searchCondition.product_name = { $regex: escapeRegex(data.product_name), $options: "i" }
         }
-    }
 
-    if (data.minPrice && data.maxPrice) {
-        searchCondition.product_price = {
-            $gte: data.minPrice,
-            $lte: data.maxPrice
+        const color = data.color || data.productColor
+        if (color) {
+            searchCondition.productColor = { $regex: escapeRegex(color), $options: "i" }
         }
-    }
 
-    if (data.from_date) {
-        var from_date = new Date(data.from_date).setHours(0, 0, 0, 0)
-        searchCondition.createdAt = {
-            $gte: from_date
+        const model = data.model || data.product_model
+        if (model) {
+            searchCondition.product_model = { $regex: escapeRegex(model), $options: "i" }
         }
-    }
 
-    if (data.to_date) {
-        var to_date = new Date(data.to_date).setHours(23, 59, 59, 59)
-        searchCondition.createdAt = {
-            $lte: to_date
+        if (data.minPrice || data.maxPrice) {
+            searchCondition.product_price = {}
+            if (data.minPrice) searchCondition.product_price.$gte = Number(data.minPrice)
+            if (data.maxPrice) searchCondition.product_price.$lte = Number(data.maxPrice)
         }
-    }
 
-    if (data.from_date && data.to_date) {
-        var from_date = new Date(data.from_date).setHours(0, 0, 0, 0)
-        var to_date = new Date(data.to_date).setHours(23, 59, 59, 59)
-        searchCondition.createdAt = {
-            $gte: from_date,
-            $lte: to_date
-        }
-    }
-
-    console.log("serach condition is: ", searchCondition)
-
-    productModel
-        .find(searchCondition)
-        .populate("product_category")
-        .then(product => {
-            if (!product) {
-                return next({
-                    msg: "No any product matched your search condition",
-                    status: 404
-                })
+        if (data.from_date || data.to_date) {
+            searchCondition.createdAt = {}
+            if (data.from_date) {
+                searchCondition.createdAt.$gte = new Date(data.from_date).setHours(0, 0, 0, 0)
             }
-            res.json(product)
-        })
-        .catch(err => {
-            return next(err)
-        })
+            if (data.to_date) {
+                searchCondition.createdAt.$lte = new Date(data.to_date).setHours(23, 59, 59, 59)
+            }
+        }
+
+        const products = await productModel
+            .find(searchCondition)
+            .populate("product_category")
+            .populate("vendor", "userName email")
+
+        res.json(products)
+    } catch (err) {
+        return next(err)
+    }
 }

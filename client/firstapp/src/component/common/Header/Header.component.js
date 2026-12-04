@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { NavLink, Link, useNavigate } from 'react-router-dom';
 import './Header.component.css';
 import { isAuthenticated } from '../../utility/isAuthenticated';
@@ -10,6 +10,9 @@ export const Navbar = (props) => {
     const isAdmin = user && user.role === 'admin';
     const userName = user ? user.userName : null;
     const [cartCount, setCartCount] = useState(0);
+    const [searchQuery, setSearchQuery] = useState('');
+    const [profileOpen, setProfileOpen] = useState(false);
+    const profileRef = useRef(null);
 
     useEffect(() => {
         if (!userName || isAdmin) {
@@ -31,6 +34,34 @@ export const Navbar = (props) => {
         return () => window.removeEventListener('cartChanged', loadCartCount);
     }, [userName, isAdmin]);
 
+    useEffect(() => {
+        const handleOutsideClick = event => {
+            if (profileRef.current && !profileRef.current.contains(event.target)) {
+                setProfileOpen(false);
+            }
+        };
+        const handleEscape = event => {
+            if (event.key === 'Escape') {
+                setProfileOpen(false);
+            }
+        };
+
+        document.addEventListener('mousedown', handleOutsideClick);
+        document.addEventListener('keydown', handleEscape);
+        return () => {
+            document.removeEventListener('mousedown', handleOutsideClick);
+            document.removeEventListener('keydown', handleEscape);
+        };
+    }, []);
+
+    const handleSearchSubmit = event => {
+        event.preventDefault();
+        const query = searchQuery.trim();
+        navigate(query ? `/product?q=${encodeURIComponent(query)}` : '/product');
+        setSearchQuery('');
+        document.getElementById('navbarSupportedContent')?.classList.remove('show');
+    };
+
     const handleLogout = () => {
         localStorage.clear();
         setCartCount(0);
@@ -40,7 +71,7 @@ export const Navbar = (props) => {
     return (
         <nav className="navbar navbar-expand-lg furni-navbar">
             <div className="container-fluid">
-                <NavLink className="navbar-brand furni-brand" to="/">Aura</NavLink>
+                <NavLink className="navbar-brand furni-brand" to="/">e-shop</NavLink>
                 <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                     <span className="navbar-toggler-icon"></span>
                 </button>
@@ -61,17 +92,26 @@ export const Navbar = (props) => {
                                 <li className="nav-item">
                                     <NavLink className="nav-link furni-link" to="/aboutus">About</NavLink>
                                 </li>
-                                <li className="nav-item">
-                                    <NavLink className="nav-link furni-link" to="/gallery">Gallery</NavLink>
-                                </li>
-                                <li className="nav-item">
-                                    <NavLink className="nav-link furni-link" to="/stores">Stores</NavLink>
-                                </li>
                             </>
                         )}
                     </ul>
 
                     <div className="d-flex align-items-center">
+                        {!isAdmin && (
+                            <form className="d-flex furni-search me-3" onSubmit={handleSearchSubmit} role="search">
+                                <input
+                                    className="form-control form-control-sm furni-input"
+                                    type="search"
+                                    placeholder="Search products..."
+                                    aria-label="Search products"
+                                    value={searchQuery}
+                                    onChange={event => setSearchQuery(event.target.value)}
+                                />
+                                <button className="btn furni-btn-sm ms-2" type="submit" aria-label="Submit search">
+                                    <i className="bi bi-search"></i>
+                                </button>
+                            </form>
+                        )}
                         {!user ? (
                             <>
                                 <Link to="/login" className="btn furni-btn-outline me-2">Login</Link>
@@ -79,14 +119,33 @@ export const Navbar = (props) => {
                             </>
                         ) : (
                             <>
-                                <div className="dropdown me-3">
-                                    <button className="btn furni-btn dropdown-toggle" type="button" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                <div className="dropdown me-3" ref={profileRef}>
+                                    <button
+                                        className="btn furni-btn dropdown-toggle"
+                                        type="button"
+                                        id="profileDropdown"
+                                        aria-expanded={profileOpen}
+                                        onClick={() => setProfileOpen(open => !open)}
+                                    >
                                         <i className="bi bi-person-fill me-1"></i> {user.userName || 'Profile'}
                                     </button>
-                                    <ul className="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
-                                        {!isAdmin && <li><Link className="dropdown-item" to="/user/profile">View Profile</Link></li>}
+                                    <ul className={`dropdown-menu dropdown-menu-end ${profileOpen ? 'show' : ''}`} aria-labelledby="profileDropdown">
+                                        {!isAdmin && (
+                                            <li>
+                                                <Link className="dropdown-item" to="/user/profile" onClick={() => setProfileOpen(false)}>
+                                                    View Profile
+                                                </Link>
+                                            </li>
+                                        )}
                                         <li><hr className="dropdown-divider" /></li>
-                                        <li><button className="dropdown-item text-danger" onClick={handleLogout}>Logout</button></li>
+                                        <li>
+                                            <button className="dropdown-item text-danger" onClick={() => {
+                                                setProfileOpen(false);
+                                                handleLogout();
+                                            }}>
+                                                Logout
+                                            </button>
+                                        </li>
                                     </ul>
                                 </div>
 

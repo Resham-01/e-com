@@ -5,7 +5,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Notify } from '../../utility/toaster';
 import httpClient from '../../utility/httpClient';
 import { ErrorHandler } from '../../utility/ErrorHandler';
-import "./Login.component.css"
+import "../Auth.css"
 
 
 const initialFormData = {
@@ -63,55 +63,98 @@ export const SignIn = props => {
     };
 
     return (
-        <div className='furni-auth-wrapper'>
-            <div className='furni-auth-card'>
-                <h1 className='text-center furni-auth-title'>Log In</h1>
-                <form onSubmit={handleSubmit}>
-                    <div className="mb-3">
-                        <label htmlFor='username' className="form-label">Username</label>
-                        <input
-                            type='text'
-                            name="userName"
-                            className='form-control furni-input'
-                            onChange={handleChange}
-                        />
+        <div className='auth-page'>
+            <div className='auth-shell'>
+                <aside className='auth-visual'>
+                    <span className='auth-orb auth-orb-1'></span>
+                    <span className='auth-orb auth-orb-2'></span>
+                    <span className='auth-orb auth-orb-3'></span>
+                    <div className='auth-visual-content'>
+                        <Link to='/' className='auth-brand'>
+                            <i className="bi bi-bag-heart-fill"></i> e-shop
+                        </Link>
+                        <h2 className='auth-visual-title'>Welcome back</h2>
+                        <p className='auth-visual-text'>
+                            Sign in to pick up right where you left off and continue your shopping journey with us.
+                        </p>
+                        <ul className='auth-features'>
+                            <li><i className="bi bi-shield-check"></i> Secure &amp; private account</li>
+                            <li><i className="bi bi-lightning-charge-fill"></i> Fast, one-tap checkout</li>
+                            <li><i className="bi bi-truck"></i> Track every order in real time</li>
+                        </ul>
                     </div>
+                </aside>
 
-                    <div className="mb-3">
-                        <label htmlFor='password' className="form-label">Password</label>
-                        <input
-                            type={showPassword ? 'text' : 'password'}
-                            name='password'
-                            className='form-control furni-input'
-                            onChange={handleChange}
-                        />
-                    </div>
+                <div className='auth-form-panel'>
+                    <div className='auth-form-inner'>
+                        <h1 className='auth-heading'>Log In</h1>
+                        <p className='auth-sub'>Enter your details to access your account.</p>
 
-                    <div className="form-check mb-3">
-                        <input
-                            type="checkbox"
-                            className="form-check-input"
-                            id="showPassword"
-                            checked={showPassword}
-                            onChange={toggleShowPassword}
-                        />
-                        <label className="form-check-label" htmlFor="showPassword">
-                            Show Password
-                        </label>
-                    </div>
+                        <form onSubmit={handleSubmit} noValidate>
+                            <div className='auth-field'>
+                                <label htmlFor='username' className='auth-label'>Username</label>
+                                <div className='auth-input-wrap'>
+                                    <i className="bi bi-person auth-icon"></i>
+                                    <input
+                                        type='text'
+                                        id='username'
+                                        name="userName"
+                                        className='auth-input'
+                                        placeholder='Enter your username'
+                                        onChange={handleChange}
+                                    />
+                                </div>
+                            </div>
 
-                    <Button
-                        enabledLabel="Login"
-                        disabledLabel="Logging In..."
-                        isSubmitting={isSubmitting}
-                        isValidForm={isValidForm}
-                        className="btn furni-btn w-100"
-                    ></Button>
-                    <div className="d-flex justify-content-between mt-3 text-sm">
-                        <p>Don't have an Account? <Link to={"/register"} className='furni-link-text'>Register</Link></p>
-                        <Link to={"/forgot-password"} className='furni-link-danger'>Forgot password?</Link>
+                            <div className='auth-field'>
+                                <label htmlFor='password' className='auth-label'>Password</label>
+                                <div className='auth-input-wrap'>
+                                    <i className="bi bi-lock auth-icon"></i>
+                                    <input
+                                        type={showPassword ? 'text' : 'password'}
+                                        id='password'
+                                        name='password'
+                                        className='auth-input has-toggle'
+                                        placeholder='Enter your password'
+                                        onChange={handleChange}
+                                    />
+                                    <button
+                                        type='button'
+                                        className='auth-password-toggle'
+                                        onClick={toggleShowPassword}
+                                        aria-label={showPassword ? 'Hide password' : 'Show password'}
+                                    >
+                                        <i className={`bi ${showPassword ? 'bi-eye-slash' : 'bi-eye'}`}></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div className='auth-row'>
+                                <label className='auth-check'>
+                                    <input
+                                        type="checkbox"
+                                        checked={showPassword}
+                                        onChange={toggleShowPassword}
+                                    />
+                                    <span>Show password</span>
+                                </label>
+                                <Link to={"/forgot-password"} className='auth-link-accent'>Forgot password?</Link>
+                            </div>
+
+                            <Button
+                                enabledLabel="Login"
+                                disabledLabel="Logging In..."
+                                isSubmitting={isSubmitting}
+                                isValidForm={isValidForm}
+                                className="btn auth-submit"
+                            ></Button>
+
+                            <p className='auth-switch'>
+                                Don't have an account? <Link to={"/register"} className='auth-link'>Create one</Link>
+                            </p>
+                        </form>
                     </div>
-                </form>
+                </div>
             </div>
         </div>
 

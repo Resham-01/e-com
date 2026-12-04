@@ -69,7 +69,7 @@
 
 .form-group input:focus {
     outline: none;
-    border-color: #007bff;
+    border-color: var(--primary-color);
 }
 
 .form-row {

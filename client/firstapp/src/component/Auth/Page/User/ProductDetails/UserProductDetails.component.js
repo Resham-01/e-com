@@ -100,7 +100,7 @@ export const UserProductDetails = () => {
                                     <img
                                         src={`${IMG_URL}/${firstImage}`}
                                         className="img-fluid rounded shadow-sm"
-                                        alt={product.product_name}
+                                        alt={product.product_name || 'Product image'}
                                         style={{ maxHeight: '500px', objectFit: 'contain' }}
                                     />
                                 ) : (
@@ -112,7 +112,7 @@ export const UserProductDetails = () => {
                         <div className="col-md-6">
                             <div className="card-body p-4 p-md-5 d-flex flex-column h-100">
                                 <h1 className="furni-title display-5 mb-2">{product.product_name}</h1>
-                                <p className="text-muted mb-4">Category: <span className="badge bg-furni-accent text-dark">{product.product_category?.category_name || 'Furniture'}</span></p>
+                                <p className="text-muted mb-4">Category: <span className="badge bg-furni-accent text-dark">{product.product_category?.category_name || 'Product'}</span></p>
 
                                 <div className="d-flex align-items-center mb-4">
                                     <h2 className="price-tag text-furni-primary mb-0 me-3 display-6 fw-bold">${product.product_price}</h2>

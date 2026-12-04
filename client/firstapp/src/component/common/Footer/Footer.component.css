@@ -1,42 +1,60 @@
-/* Footer.css */
-
 .footer {
-    background-color: #f8f9fa;
-    padding: 2rem 1rem;
+  background-color: #0f172a;
+  color: var(--light-text);
+  padding: 3rem 1rem 0;
+}
+
+.footer.bg-light {
+  background-color: #0f172a !important;
+}
+
+.footer h5 {
+  margin-bottom: 1rem;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.footer p,
+.footer .text-dark {
+  color: #cbd5e1 !important;
+}
+
+.footer a {
+  color: #cbd5e1;
+  text-decoration: none;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.footer a:hover {
+  color: var(--secondary-color);
+  transform: translateX(4px);
 }
 
 .footer .quick-links,
 .footer .follow-us {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .footer .quick-links a,
 .footer .follow-us a {
-    margin-bottom: 10px;
-    text-decoration: none;
-    color: #343a40;
-    transition: transform 0.3s ease-in-out;
-}
-
-.footer .quick-links a:hover,
-.footer .follow-us a:hover {
-    transform: translateX(10px);
+  margin-bottom: 10px;
 }
 
 .footer .social-icons a {
-    margin: 0 10px;
-    color: #343a40;
-    transition: color 0.3s ease-in-out;
+  margin: 0 10px;
+  color: #cbd5e1;
 }
 
 .footer .social-icons a:hover {
-    color: #007bff;
+  color: var(--accent-color);
+  transform: translateY(-3px);
 }
 
-.footer h5 {
-    margin-bottom: 1rem;
+.footer .bg-dark {
+  background-color: #020617 !important;
+  color: #94a3b8 !important;
+  margin-top: 2rem;
 }
-
-

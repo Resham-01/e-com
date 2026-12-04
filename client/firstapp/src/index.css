@@ -4,6 +4,9 @@ body {
   margin: 0;
   font-family: 'Poppins', sans-serif;
   background-color: var(--background-color);
+  background-image: radial-gradient(circle at 10% 0%, rgba(37, 99, 235, 0.06), transparent 32%),
+    radial-gradient(circle at 90% 0%, rgba(249, 115, 22, 0.05), transparent 30%);
+  background-attachment: fixed;
   color: var(--text-color);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import httpClient from './../../../utility/httpClient';
 import { Footer } from '../../../common/Footer/Footer.component';
 import { ProductDetailCard } from '../../../common/ProductDetailCard/ProductDetailCard.component';
@@ -12,19 +12,30 @@ const IMG_URL = 'http://localhost:8000/file/images';
 
 export const Product = () => {
     // const { productId } = useParams();
-    const [products, setProducts] = useState(null);
+    const [products, setProducts] = useState([]);
     const [addingToCart, setAddingToCart] = useState({});
     const [selectedProduct, setSelectedProduct] = useState(null);
+    const [searchParams, setSearchParams] = useSearchParams();
+    const [searchTerm, setSearchTerm] = useState(searchParams.get('q') || '');
+    const [loading, setLoading] = useState(true);
+    const [loadError, setLoadError] = useState('');
     const navigate = useNavigate();
     const user = isAuthenticated();
+
+    useEffect(() => {
+        setSearchTerm(searchParams.get('q') || '');
+    }, [searchParams]);
 
     useEffect(() => {
         const fetchProduct = async () => {
             try {
                 const response = await httpClient.GET(`/product/view_product`);
-                setProducts(response.data);
+                setProducts(Array.isArray(response.data) ? response.data : []);
             } catch (error) {
                 console.error('There was an error fetching the product!', error);
+                setLoadError('Unable to load products right now. Please try again later.');
+            } finally {
+                setLoading(false);
             }
         };
 
@@ -56,21 +67,31 @@ export const Product = () => {
         }
     };
 
-    const [searchTerm, setSearchTerm] = useState("");
+    const handleSearchChange = (event) => {
+        const value = event.target.value;
+        setSearchTerm(value);
+        setSearchParams(value.trim() ? { q: value } : {}, { replace: true });
+    };
 
-    // ... (existing useEffect) ...
-
-    const filteredProducts = Array.isArray(products)
-        ? products.filter(product =>
-            (product.product_name || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
-            (product.product_description || '').toLowerCase().includes(searchTerm.toLowerCase())
-        )
-        : [];
+    const normalizedSearch = searchTerm.trim().toLowerCase();
+    const filteredProducts = !normalizedSearch
+        ? products
+        : products.filter(product => {
+            const values = [
+                product.product_name,
+                product.product_description,
+                product.product_model,
+                product.productColor,
+                product.product_category?.category_name,
+                ...(Array.isArray(product.product_tag) ? product.product_tag : [])
+            ];
+            return values.some(value => String(value || '').toLowerCase().includes(normalizedSearch));
+        });
 
     return (
-        <div className="product-page furni-home fade-in">
+        <div className="product-page furni-home">
             <div className="container py-5">
-                <h2 className="furni-title text-center mb-4">Our Collection</h2>
+                <h2 className="furni-title text-center mb-4">Shop All Products</h2>
 
                 {/* Search Bar */}
                 <div className="row justify-content-center mb-5">
@@ -82,20 +103,36 @@ export const Product = () => {
                             <input
                                 type="text"
                                 className="form-control furni-input border-start-0 ps-0"
-                                placeholder="Search furniture..."
+                                placeholder="Search products, categories, and more..."
                                 value={searchTerm}
-                                onChange={(e) => setSearchTerm(e.target.value)}
+                                onChange={handleSearchChange}
                             />
                         </div>
                     </div>
                 </div>
 
-                {(!filteredProducts || filteredProducts.length === 0) ? (
+                {loading ? (
+                    <div className="text-center py-5 text-muted">Loading products...</div>
+                ) : loadError ? (
+                    <div className="text-center py-5">
+                        <p className="lead text-danger">{loadError}</p>
+                    </div>
+                ) : filteredProducts.length === 0 ? (
                     <div className="text-center py-5">
                         <p className="lead">No products found matching "{searchTerm}".</p>
+                        <button type="button" className="btn furni-btn-outline" onClick={() => {
+                            setSearchTerm('');
+                            setSearchParams({}, { replace: true });
+                        }}>
+                            Clear search
+                        </button>
                     </div>
                 ) : (
-                    <div className="row g-4">
+                    <>
+                        <p className="text-muted small mb-3">
+                            {filteredProducts.length} {filteredProducts.length === 1 ? 'product' : 'products'} found
+                        </p>
+                        <div className="row g-4">
                         {filteredProducts.map((product) => {
                             // Get the first image from the product_img array
                             const firstImage = product.product_img?.[0];
@@ -121,7 +158,7 @@ export const Product = () => {
                                                 />
                                             )}
                                             <div className="card-overlay">
-                                                <span className="badge bg-furni-accent">{product.product_category?.category_name || 'Furniture'}</span>
+                                                <span className="badge bg-furni-accent">{product.product_category?.category_name || 'Product'}</span>
                                             </div>
                                         </div>
 
@@ -169,7 +206,8 @@ export const Product = () => {
                                 </div>
                             );
                         })}
-                    </div>
+                        </div>
+                    </>
                 )}
             </div>
             {selectedProduct && (

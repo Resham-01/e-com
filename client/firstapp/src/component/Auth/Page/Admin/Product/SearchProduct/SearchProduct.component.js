@@ -29,15 +29,17 @@ export const SearchProduct = props => {
     const [searchResult, setSearchResult] = useState([])
 
     useEffect(() => {
-        httpClient.POST("/product/search_product", {}, true)
+        httpClient.GET("/product/search")
             .then(response => {
                 var cats = []
-                response && response.data && response.data.forEach((item, index) => {
-                    if (!cats.includes(item.product_category.category_name)) {
-                        cats.push(item.product_category.category_name)
+                const products = Array.isArray(response.data) ? response.data : []
+                products.forEach(item => {
+                    const categoryName = item.product_category?.category_name
+                    if (categoryName && !cats.includes(categoryName)) {
+                        cats.push(categoryName)
                     }
                 })
-                setAllProducts(response.data)
+                setAllProducts(products)
                 setCategory(cats)
             })
             .catch(err => {
@@ -50,14 +52,16 @@ export const SearchProduct = props => {
             setFilteredProducts(allProducts)
         }
         else {
-            var filtered_product = allProducts.filter(item => item.product_category.category_name === selectedCategory)
+            var filtered_product = allProducts.filter(item => item.product_category?.category_name === selectedCategory)
             setFilteredProducts(filtered_product)
         }
     }, [selectedCategory, allProducts])
 
 
     const handleChangeCategory = e => {
-        setSelectedCategory(e.target.value)
+        const value = e.target.value
+        setSelectedCategory(value)
+        setData(pre => ({ ...pre, category: value }))
     }
 
     const handleSubmit = event => {
@@ -88,7 +92,8 @@ export const SearchProduct = props => {
 
     const clearingData = e => {
         setSearchResult([])
-        setData({})
+        setData(defaultForm)
+        setSelectedCategory('')
     }
 
     return (
@@ -123,10 +128,11 @@ export const SearchProduct = props => {
 
                                     <div className="col">
                                         <label>Product Name</label>
-                                        <select className="form-control form-control-lg" name="product_name" onChange={handleChange} >
+                                        <select className="form-control form-control-lg" name="product_name" onChange={handleChange} value={data.product_name || ""}>
+                                            <option value="">-----------Select Product--------------</option>
                                             {
                                                 filteredProducts && filteredProducts.length && filteredProducts.map(product => {
-                                                    return <option key={product._id} value={""}>{product.product_name}</option>
+                                                    return <option key={product._id} value={product.product_name}>{product.product_name}</option>
                                                 })
                                             }
                                         </select>

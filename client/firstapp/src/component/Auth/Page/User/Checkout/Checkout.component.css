@@ -55,7 +55,7 @@
 .form-group input:focus,
 .form-group textarea:focus {
     outline: none;
-    border-color: #007bff;
+    border-color: var(--primary-color);
 }
 
 .form-row {
@@ -81,7 +81,7 @@
 }
 
 .payment-option:hover {
-    border-color: #007bff;
+    border-color: var(--primary-color);
     background: #f8f9fa;
 }
 
@@ -92,7 +92,7 @@
 
 .payment-option input[type="radio"]:checked + span {
     font-weight: bold;
-    color: #007bff;
+    color: var(--primary-color);
 }
 
 .order-summary-section {

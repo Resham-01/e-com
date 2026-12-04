@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import httpClient from '../../../../utility/httpClient';
+import { isAuthenticated } from '../../../../utility/isAuthenticated';
 import { toast } from 'react-toastify';
 import './Receipt.component.css';
 
@@ -9,23 +10,25 @@ export const Receipt = () => {
     const [order, setOrder] = useState(null);
     const [loading, setLoading] = useState(true);
     const navigate = useNavigate();
+    const isAdminView = isAuthenticated()?.role === 'admin';
+    const fallbackPath = isAdminView ? '/admin/dashboard' : '/orders';
 
     useEffect(() => {
-        fetchOrder();
-    }, [orderId]);
+        const fetchOrder = async () => {
+            try {
+                const response = await httpClient.GET(`/order/${orderId}`, null, true);
+                setOrder(response.data);
+            } catch (error) {
+                console.error('Error fetching order:', error);
+                toast.error('Failed to load order');
+                navigate(fallbackPath);
+            } finally {
+                setLoading(false);
+            }
+        };
 
-    const fetchOrder = async () => {
-        try {
-            const response = await httpClient.GET(`/order/${orderId}`, null, true);
-            setOrder(response.data);
-        } catch (error) {
-            console.error('Error fetching order:', error);
-            toast.error('Failed to load order');
-            navigate('/orders');
-        } finally {
-            setLoading(false);
-        }
-    };
+        fetchOrder();
+    }, [orderId, navigate, fallbackPath]);
 
     const handlePrint = () => {
         window.print();
@@ -43,14 +46,16 @@ export const Receipt = () => {
         <div className="receipt-container">
             <div className="receipt-actions">
                 <button onClick={handlePrint} className="btn btn-primary">Print Receipt</button>
-                <button onClick={() => navigate('/orders')} className="btn btn-secondary">Back to Orders</button>
+                <button onClick={() => navigate(fallbackPath)} className="btn btn-secondary">
+                    Back to {isAdminView ? 'Dashboard' : 'Orders'}
+                </button>
             </div>
 
             <div className="receipt" id="receipt">
                 <div className="receipt-header">
-                    <h1>Furniture Store</h1>
-                    <p>123 Main Street, City, State 12345</p>
-                    <p>Phone: (555) 123-4567 | Email: info@furniturestore.com</p>
+                    <h1>e-shop</h1>
+                    <p>123 Market Street, City, State 12345</p>
+                    <p>Phone: (555) 123-4567 | Email: support@eshop.com</p>
                 </div>
 
                 <div className="receipt-info">
@@ -146,7 +151,7 @@ export const Receipt = () => {
 
                 <div className="receipt-footer">
                     <p>Thank you for your purchase!</p>
-                    <p>For any inquiries, please contact us at info@furniturestore.com</p>
+                    <p>For any inquiries, please contact us at support@eshop.com</p>
                 </div>
             </div>
         </div>

@@ -52,15 +52,15 @@ export const Home = () => {
         <div className="furni-home">
             <header className="furni-hero">
                 <div className="hero-content">
-                    <h1>Aura</h1>
-                    <p className="lead">Design for the Modern Soul.</p>
-                    <p>Experience the art of living with our curated collection of objects that bring meaning to your space.</p>
-                    <Link to="/product" className="btn furni-btn-lg mt-3">Explore Collection</Link>
+                    <h1>e-shop</h1>
+                    <p className="lead">Everything you need, all in one place.</p>
+                    <p>Discover great value across electronics, fashion, home essentials, and more — carefully picked for every part of your day.</p>
+                    <Link to="/product" className="btn furni-btn-lg mt-3">Shop Now</Link>
                 </div>
             </header>
 
             <section className="container my-5">
-                <h2 className="text-center section-title mb-5">Curated Pieces</h2>
+                <h2 className="text-center section-title mb-5">Featured Products</h2>
                 <div className="row g-4">
                     {products.length === 0 && (
                         <p className="text-center text-muted w-100">No products available yet.</p>
@@ -76,7 +76,7 @@ export const Home = () => {
                                         style={{ height: '250px', objectFit: 'cover' }}
                                     />
                                     <div className="card-overlay">
-                                        <span className="badge bg-furni-accent">{product.product_category?.category_name || 'Furniture'}</span>
+                                        <span className="badge bg-furni-accent">{product.product_category?.category_name || 'Product'}</span>
                                     </div>
                                 </div>
                                 <div className="card-body">
@@ -124,8 +124,8 @@ export const Home = () => {
                         </div>
                         <div className="col-md-4 mb-4 mb-md-0">
                             <i className="bi bi-shield-check fs-1 features-icon"></i>
-                            <h4 className="mt-3">2 Year Warranty</h4>
-                            <p>We stand behind the quality of our craftsmanship.</p>
+                            <h4 className="mt-3">Quality Guaranteed</h4>
+                            <p>Every product is checked so you can shop with confidence.</p>
                         </div>
                         <div className="col-md-4">
                             <i className="bi bi-headset fs-1 features-icon"></i>
