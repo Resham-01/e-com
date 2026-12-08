@@ -1,125 +1,22 @@
-/* src/components/UserDashboard/AdminProfile.component.css */
-.profile-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  
-  .profile {
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    object-fit: cover;
-    margin-bottom: 20px;
-  }
-  
-  .profile-preview {
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    object-fit: cover;
-    margin-bottom: 20px;
-  }
-  
-  .form-group {
-    margin-bottom: 20px;
-    width: 80%;
-  }
-  
-  .form-group label {
-    display: block;
-    margin-bottom: 5px;
-  }
-  
-  .form-group input,
-  .form-group textarea {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-  }
-  
-  .btn {
-    padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-  }
-  
-  .btn-primary {
-    background-color: var(--primary-color);
-    color: #fff;
-  }
-  
-  .btn-success {
-    background-color: #28a745;
-    color: #fff;
-  }
-  
-  .btn-secondary {
-    background-color: #6c757d;
-    color: #fff;
-  }
-
-.admin-summary-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 16px;
-}
-
-.admin-summary-card {
-  background: var(--card-bg);
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  border-left: 4px solid var(--primary-color);
-  border-radius: var(--radius);
-  padding: 18px 20px;
-  box-shadow: var(--shadow-sm);
-}
-
-.admin-summary-card.success {
-  border-left-color: #16a34a;
-}
-
-.admin-summary-card.info {
-  border-left-color: var(--secondary-color);
-}
-
-.admin-summary-card.warning {
-  border-left-color: var(--accent-color);
-}
-
-.admin-summary-label {
-  display: block;
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: #64748b;
-  font-weight: 600;
-}
-
-.admin-summary-value {
-  display: block;
-  margin-top: 4px;
-  font-size: 1.6rem;
-  color: var(--text-color);
-}
-
-.admin-summary-icon {
-  font-size: 1.6rem;
-  color: var(--primary-color);
-  opacity: 0.8;
-}
-
 .admin-status-select {
-  min-width: 120px;
+  min-width: 128px;
+  border-radius: 10px;
   border-color: rgba(37, 99, 235, 0.25);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: capitalize;
 }
 
 .furni-admin-card {
   background-color: var(--card-bg) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.furni-admin-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.1) !important;
 }
 
 #orders-section {
   scroll-margin-top: 90px;
 }
-  

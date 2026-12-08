@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { ErrorHandler } from '../../../../../utility/ErrorHandler';
 import httpClient from '../../../../../utility/httpClient';
 import { Button } from '../../../../../common/Button/Button.component';
@@ -27,6 +27,8 @@ export const ProductForm = (props) => {
     });
 
     const [categories, setCategories] = useState([])
+    const [isDragging, setIsDragging] = useState(false)
+    const fileInputRef = useRef(null)
     const IMG_URL = 'http://localhost:8000/file/images'
 
     // object destruct
@@ -63,14 +65,31 @@ export const ProductForm = (props) => {
         }
     }, [props.productData])
 
+    useEffect(() => {
+        const preventWindowDrop = event => event.preventDefault()
+        window.addEventListener('dragover', preventWindowDrop)
+        window.addEventListener('drop', preventWindowDrop)
+        return () => {
+            window.removeEventListener('dragover', preventWindowDrop)
+            window.removeEventListener('drop', preventWindowDrop)
+        }
+    }, [])
+
+    const addFiles = (fileList) => {
+        const images = Array.from(fileList || []).filter(file => !file.type || file.type.startsWith('image/'))
+        if (!images.length) return
+        setData(prevState => ({
+            ...prevState,
+            filesToUpload: [...prevState.filesToUpload, ...images]
+        }))
+    }
+
     const handleChange = e => {
         var { name, value, type, checked, files } = e.target;
 
         if (files) {
-            setData(prevState => ({
-                ...prevState,
-                filesToUpload: [...prevState.filesToUpload, ...files]
-            }))
+            addFiles(files)
+            e.target.value = ""
         }
         else if (type === "checkbox") {
             setData(prevState => ({
@@ -86,10 +105,41 @@ export const ProductForm = (props) => {
         }
     };
 
-    const handleImageRemove = (image) => {
+    const handleDragOver = e => {
+        e.preventDefault()
+        e.stopPropagation()
+        setIsDragging(true)
+    }
+
+    const handleDragLeave = e => {
+        e.preventDefault()
+        e.stopPropagation()
+        setIsDragging(false)
+    }
+
+    const handleDrop = e => {
+        e.preventDefault()
+        e.stopPropagation()
+        setIsDragging(false)
+        addFiles(e.dataTransfer?.files)
+    }
+
+    const toggleImageRemove = (image) => {
+        setData(prevState => {
+            const alreadyMarked = prevState.imagesToRemove.includes(image)
+            return {
+                ...prevState,
+                imagesToRemove: alreadyMarked
+                    ? prevState.imagesToRemove.filter(item => item !== image)
+                    : [...prevState.imagesToRemove, image]
+            }
+        })
+    }
+
+    const handleNewImageRemove = (index) => {
         setData(prevState => ({
             ...prevState,
-            imagesToRemove: [...prevState.imagesToRemove, image]
+            filesToUpload: prevState.filesToUpload.filter((_, i) => i !== index)
         }))
     }
 
@@ -98,22 +148,64 @@ export const ProductForm = (props) => {
         props.submitCallback(data, filesToUpload, imagesToRemove);
     };
 
-    const imageData = props.productData && props.productData.product_img && props.productData.product_img.length > 0 &&
+    const previousImages = props.productData && props.productData.product_img && props.productData.product_img.length > 0
+        ? props.productData.product_img
+        : []
+
+    const filePreviews = useMemo(
+        () => filesToUpload.map(file => URL.createObjectURL(file)),
+        [filesToUpload]
+    )
+
+    const imageData = previousImages.length > 0 &&
         <>
-            <label htmlFor=''>Previous Images</label>
-            <br />
-            {
-                props.productData.product_img.map((image, index) => {
-                    return (
-                        <div key={index} className="position-relative d-inline-block me-3">
-                            <img src={`${IMG_URL}/${image}`} alt="" width={'100px'} height={'100px'} className='border-end border-3' />
-                            <i className="bi bi-x position-absolute top-0 end-0 fs-2"
-                                style={{ cursor: 'pointer' }}
-                                onClick={() => handleImageRemove(image)}></i>
+            <label className="form-label d-block">Previous Images</label>
+            <div className="image-gallery">
+                {
+                    previousImages.map((image, index) => {
+                        const marked = imagesToRemove.includes(image)
+                        return (
+                            <div
+                                key={index}
+                                className={`image-thumb ${marked ? 'is-removed' : ''}`}
+                                onClick={() => toggleImageRemove(image)}
+                                title={marked ? 'Click to keep this image' : 'Click to remove this image'}
+                            >
+                                <img src={`${IMG_URL}/${image}`} alt={`previous-${index + 1}`} />
+                                <span className="image-thumb-badge">
+                                    <i className={`bi ${marked ? 'bi-arrow-counterclockwise' : 'bi-x-lg'}`}></i>
+                                </span>
+                            </div>
+                        )
+                    })
+                }
+            </div>
+            {imagesToRemove.length > 0 && (
+                <small className="text-danger d-block mb-3">
+                    {imagesToRemove.length} image{imagesToRemove.length === 1 ? '' : 's'} will be removed on save.
+                </small>
+            )}
+        </>
+
+    const newImageData = filesToUpload.length > 0 &&
+        <>
+            <label className="form-label d-block">New Images ({filesToUpload.length})</label>
+            <div className="image-gallery">
+                {
+                    filesToUpload.map((file, index) => (
+                        <div key={index} className="image-thumb">
+                            <img src={filePreviews[index]} alt={`new-${index + 1}`} />
+                            <span
+                                className="image-thumb-badge is-danger"
+                                onClick={() => handleNewImageRemove(index)}
+                                title="Remove this image"
+                            >
+                                <i className="bi bi-x-lg"></i>
+                            </span>
                         </div>
-                    )
-                })
-            }
+                    ))
+                }
+            </div>
         </>
 
     return (
@@ -310,17 +402,55 @@ export const ProductForm = (props) => {
                     </div>
                 </div>
 
-                {
-                    props.productData && imageData
-                }
+                <div className="form-group mb-3">
+                    {props.productData && imageData}
+                </div>
+
+                <div className="form-group mb-3">
+                    {newImageData}
+                </div>
 
                 <div className="form-group mb-4">
-                    <label className="form-label" htmlFor="product_image">Product Image</label>
+                    <label className="form-label">
+                        {props.productData ? "Add New Images" : "Product Images"}
+                    </label>
+
+                    <div
+                        className={`upload-dropzone ${isDragging ? 'is-dragging' : ''}`}
+                        onClick={() => fileInputRef.current && fileInputRef.current.click()}
+                        onDragOver={handleDragOver}
+                        onDragEnter={handleDragOver}
+                        onDragLeave={handleDragLeave}
+                        onDrop={handleDrop}
+                        role="button"
+                        tabIndex={0}
+                        onKeyDown={event => {
+                            if (event.key === 'Enter' || event.key === ' ') {
+                                event.preventDefault()
+                                fileInputRef.current && fileInputRef.current.click()
+                            }
+                        }}
+                    >
+                        <i className="bi bi-cloud-arrow-up upload-icon"></i>
+                        <p className="upload-title">
+                            {isDragging ? "Drop your images here" : "Drag & drop images here"}
+                        </p>
+                        <p className="upload-sub">or click to browse &middot; PNG, JPG, JPEG, WEBP</p>
+                    </div>
+
                     <input
+                        ref={fileInputRef}
                         type="file"
                         id="product_image"
-                        className="form-control furni-input"
+                        className="upload-input"
+                        accept="image/*"
+                        multiple
                         onChange={handleChange} />
+
+                    <small className="text-muted">
+                        You can select or drop one or more images.
+                        {props.productData ? " Existing images stay unless you remove them." : ""}
+                    </small>
                 </div>
 
                 <Button

@@ -49,11 +49,31 @@ const UPLOAD = (method, url, data, files = []) => {
     const xhr = new XMLHttpRequest()
     const formData = new FormData()
 
+    const skipKeys = [
+        "filesToUpload",
+        "_id",
+        "__v",
+        "createdAt",
+        "updatedAt",
+        "vendor",
+        "product_img",
+        "product_discount",
+        "averageRating"
+    ]
+
     for (const key in data) {
-        if (key === "filesToUpload" || key === "imagesToRemove") continue
+        if (skipKeys.includes(key)) continue
         const value = data[key]
         if (value === undefined || value === null) continue
-        formData.append(key, value)
+
+        if (key === "imagesToRemove") {
+            if (Array.isArray(value)) {
+                value.forEach(item => formData.append("imagesToRemove", item))
+            }
+            continue
+        }
+
+        formData.append(key, Array.isArray(value) ? value.join(",") : value)
     }
 
     if (files.length) {

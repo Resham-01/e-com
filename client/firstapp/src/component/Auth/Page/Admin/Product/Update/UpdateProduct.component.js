@@ -3,7 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import httpClient from '../../../../../utility/httpClient';
 import { ErrorHandler } from '../../../../../utility/ErrorHandler';
 import { Notify } from '../../../../../utility/toaster';
-import { Sidebar } from '../../../../../common/Sidebar/Sidebar.component';
+import { AdminLayout } from '../../AdminLayout.component';
 import { Loader } from '../../../../../common/Loader/Loader.component';
 import { ProductForm } from '../ProductForm/ProductForm.component';
 
@@ -29,9 +29,9 @@ export const UpdateProduct = props => {
             })
     }, [product_id])
 
-    const updateProduct = product => {
+    const updateProduct = (product, files, imagesToRemove) => {
         setIsSubmitting(true);
-        httpClient.PUT(`/product/update_product/${product_id}`, product, true)
+        httpClient.UPLOAD("PUT", `/product/update_product/${product_id}`, { ...product, imagesToRemove }, files)
             .then(response => {
                 Notify.ShowSuccess("Product Updated Successfully");
                 navigate("/admin/product/view")
@@ -49,31 +49,27 @@ export const UpdateProduct = props => {
     };
 
     return (
-        <>
-            <div className="row pt-0 mt-0">
-                <div className="col-md-3">
-                    <Sidebar />
-                </div>
-
-                <div className="col-md-9 shadow-lg p-5">
-                    <i className="bi bi-arrow-left-circle-fill" onClick={goBack}></i>
-                    {
-                        isLoading
-                            ? <Loader />
-                            : <ProductForm
-                                title="Update Product"
-                                enabledLabel="Update"
-                                disabledLabel="Updating Product..."
-                                isSubmitting={isSubmitting}
-                                submitCallback={updateProduct}
-                                isValidForm={isValidForm}
-                                productData={product}
-                            ></ProductForm>
-                    }
-
-                </div>
-            </div>
-        </>
+        <AdminLayout
+            title="Update Product"
+            subtitle="Edit the details of an existing product."
+        >
+            <button type="button" className="admin-back-btn" onClick={goBack}>
+                <i className="bi bi-arrow-left"></i> Back
+            </button>
+            {
+                isLoading
+                    ? <Loader />
+                    : <ProductForm
+                        title="Product Details"
+                        enabledLabel="Update Product"
+                        disabledLabel="Updating Product..."
+                        isSubmitting={isSubmitting}
+                        submitCallback={updateProduct}
+                        isValidForm={isValidForm}
+                        productData={product}
+                    ></ProductForm>
+            }
+        </AdminLayout>
     );
 }
 

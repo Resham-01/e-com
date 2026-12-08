@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Sidebar } from "../../../../../common/Sidebar/Sidebar.component";
+import { AdminLayout } from "../../AdminLayout.component";
 import { ProductForm } from "../ProductForm/ProductForm.component";
 import httpClient from "../../../../../utility/httpClient";
 import { ErrorHandler } from "../../../../../utility/ErrorHandler";
@@ -49,23 +49,18 @@ export const AddProduct = props => {
     };
 
     return (
-        <>
-            <div className="row pt-0 mt-0">
-                <div className="col-md-3">
-                    <Sidebar />
-                </div>
-
-                <div className="col-md-9 shadow-lg p-5">
-                    <ProductForm
-                        title="Add Product"
-                        enabledLabel="Add"
-                        disabledLabel="Adding Product..."
-                        isSubmitting={isSubmitting}
-                        submitCallback={addProduct}
-                        isValidForm={isValidForm}
-                    ></ProductForm>
-                </div>
-            </div>
-        </>
+        <AdminLayout
+            title="Add Product"
+            subtitle="List a new product in your store catalog."
+        >
+            <ProductForm
+                title="Product Details"
+                enabledLabel="Add Product"
+                disabledLabel="Adding Product..."
+                isSubmitting={isSubmitting}
+                submitCallback={addProduct}
+                isValidForm={isValidForm}
+            ></ProductForm>
+        </AdminLayout>
     );
 }

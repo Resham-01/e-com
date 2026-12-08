@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { Sidebar } from "../../../../../common/Sidebar/Sidebar.component"
+import { AdminLayout } from "../../AdminLayout.component"
 import { CategoryForm } from "../CategoryForm/CategoryForm.component"
 import httpClient from "../../../../../utility/httpClient"
 import { ErrorHandler } from "../../../../../utility/ErrorHandler"
@@ -26,24 +26,19 @@ export const AddCategory = props => {
     }
 
     return (
-        <>
-            <div className="row pt-0 mt-0">
-                <div className="col-md-3">
-                    <Sidebar />
-                </div>
-
-                <div className="col-md-9 shadow-lg p-5">
-                    <CategoryForm
-                        title="Add Category"
-                        enabledLabel="Add"
-                        disabledLabel="Adding Category..."
-                        isSubmitting={isSubmitting}
-                        submitCallback={add}
-                        isValidForm={isValidForm}
-                    ></CategoryForm>
-                </div>
-            </div>
-        </>
+        <AdminLayout
+            title="Add Category"
+            subtitle="Create a new category to group related products."
+        >
+            <CategoryForm
+                title="Category Details"
+                enabledLabel="Add Category"
+                disabledLabel="Adding Category..."
+                isSubmitting={isSubmitting}
+                submitCallback={add}
+                isValidForm={isValidForm}
+            ></CategoryForm>
+        </AdminLayout>
     )
 }
 

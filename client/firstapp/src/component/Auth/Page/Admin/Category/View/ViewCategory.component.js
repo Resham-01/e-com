@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import httpClient from "../../../../../utility/httpClient";
 import { ErrorHandler } from "../../../../../utility/ErrorHandler";
-import { Sidebar } from "../../../../../common/Sidebar/Sidebar.component";
+import { AdminLayout } from "../../AdminLayout.component";
 import { Loader } from "../../../../../common/Loader/Loader.component";
 import { Notify } from "../../../../../utility/toaster";
+import { DateFormat } from "../../../../../utility/DateFormat";
 import { CategoryForm } from "../CategoryForm/CategoryForm.component";
 import mongoose from "mongoose";
 // import { useParams } from "react-router-dom";
@@ -96,52 +98,71 @@ export const ViewCategory = props => {
 
     return (
         <>
-            <div className="row pt-0 mt-0">
-                <div className="col-md-3">
-                    <Sidebar />
-                </div>
-                <div className="col-md-9 shadow-lg p-5">
-                    {isLoading ? (
-                        <Loader />
-                    ) : (
-                        <>
-                        <h4>View Category</h4>
-                            <table className="table table-hover table-bordered">
-                                <thead>
-                                    <tr>
-                                        <th>S.No</th>
-                                        <th>Category Name</th>
-                                        <th>Created At</th>
-                                        <th>Action</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {category.map((item, index) => (
-                                        <tr key={index}>
-                                            <td>{index + 1}</td>
-                                            <td>{item.category_name}</td>
-                                            <td>{item.createdAt}</td>
-                                            <td>
-                                                <i
-                                                    className="bi bi-pencil-square text-info me-3"
-                                                    style={{ cursor: "pointer" }}
-                                                    onClick={() => handleUpdateClick(item)}
-                                                ></i>
-
-                                                <i
-                                                    className="bi bi-trash text-danger"
-                                                    style={{ cursor: "pointer" }}
-                                                    onClick={() => handleDeleteClick(item)}
-                                                ></i>
-                                            </td>
+            <AdminLayout
+                title="Categories"
+                subtitle="Organize your catalog by product categories."
+                actions={
+                    <Link to="/admin/category/add" className="furni-btn">
+                        <i className="bi bi-plus-lg me-1"></i> Add Category
+                    </Link>
+                }
+            >
+                {isLoading ? (
+                    <Loader />
+                ) : (
+                    <>
+                        <div className="admin-section-head">
+                            <h3>All Categories</h3>
+                            <span className="text-muted small">{category.length} total</span>
+                        </div>
+                        {category.length === 0 ? (
+                            <div className="table-responsive">
+                                <div className="admin-empty">No categories yet. Add your first category to get started.</div>
+                            </div>
+                        ) : (
+                            <div className="table-responsive">
+                                <table className="table table-hover mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>S.No</th>
+                                            <th>Category Name</th>
+                                            <th>Created At</th>
+                                            <th className="text-end">Action</th>
                                         </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        </>
-                    )}
-                </div>
-            </div>
+                                    </thead>
+                                    <tbody>
+                                        {category.map((item, index) => (
+                                            <tr key={index}>
+                                                <td className="text-muted">{index + 1}</td>
+                                                <td className="fw-semibold">{item.category_name}</td>
+                                                <td className="text-muted">{DateFormat(item.createdAt)}</td>
+                                                <td className="text-end">
+                                                    <button
+                                                        type="button"
+                                                        className="btn btn-sm furni-btn-outline me-2"
+                                                        onClick={() => handleUpdateClick(item)}
+                                                        title="Edit category"
+                                                    >
+                                                        <i className="bi bi-pencil-square"></i>
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        className="btn btn-sm btn-outline-danger"
+                                                        onClick={() => handleDeleteClick(item)}
+                                                        title="Delete category"
+                                                    >
+                                                        <i className="bi bi-trash"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+                        )}
+                    </>
+                )}
+            </AdminLayout>
 
             {showDeleteModal && (
                 <div className="modal show d-block" tabIndex="-1" style={{ backgroundColor: "rgba(0,0,0,0.5)" }}>

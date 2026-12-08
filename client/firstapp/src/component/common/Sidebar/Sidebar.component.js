@@ -1,108 +1,106 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import "./Sidebar.component.css";
+import React from 'react';
+import { NavLink, Link, useLocation, useNavigate } from 'react-router-dom';
+import { isAuthenticated } from '../../utility/isAuthenticated';
+import './Sidebar.component.css';
 
-export const Sidebar = () => {
-    const [activeSection, setActiveSection] = useState(null);
+const navSections = [
+    {
+        label: 'Overview',
+        items: [
+            { to: '/admin/dashboard', icon: 'bi-grid-1x2-fill', label: 'Dashboard', end: true }
+        ]
+    },
+    {
+        label: 'Catalog',
+        items: [
+            { to: '/admin/product/view', icon: 'bi-box-seam', label: 'All Products' },
+            { to: '/admin/product/add', icon: 'bi-plus-square', label: 'Add Product' },
+            { to: '/admin/product/search', icon: 'bi-search', label: 'Search Products' },
+            { to: '/admin/category/view', icon: 'bi-tags', label: 'Categories' },
+            { to: '/admin/category/add', icon: 'bi-tag', label: 'Add Category' }
+        ]
+    },
+    {
+        label: 'Sales',
+        items: [
+            { to: '/admin/dashboard#orders-section', icon: 'bi-receipt', label: 'Orders', hash: true }
+        ]
+    }
+];
 
-    const handleCollapseToggle = (section) => {
-        setActiveSection(activeSection === section ? null : section);
+export const Sidebar = ({ open, onClose }) => {
+    const location = useLocation();
+    const navigate = useNavigate();
+    const user = isAuthenticated();
+    const adminName = user && user.userName ? user.userName : 'Administrator';
+    const initial = adminName.trim().charAt(0).toUpperCase() || 'A';
+    const onOrders = location.pathname === '/admin/dashboard' && location.hash === '#orders-section';
+
+    const handleLogout = () => {
+        localStorage.clear();
+        navigate('/login');
     };
 
     return (
-        <div className="sidebar bg-info pt-0 mt-0" style={{ height: "700px" }}>
-            <div className="flex-shrink-0 p-3" style={{ width: "280px" }}>
-                <Link to="/" className="d-flex align-items-center pb-3 mb-3 link-body-emphasis text-decoration-none border-bottom">
-                    <i className="bi bi-speedometer2 me-2"></i>
-                    <span className="fs-5 fw-semibold">Admin Dashboard</span>
-                </Link>
-                <ul className="list-unstyled ps-0">
-                    <li className="mb-1">
-                        <button className="btn btn-toggle d-inline-flex align-items-center rounded border-0"
-                            onClick={() => handleCollapseToggle('home')}>
-                            <i className={`bi bi-chevron-right rotate-icon ${activeSection === 'home' ? 'expanded' : 'collapsed'}`}></i>
-                            Home
-                        </button>
-                        <div className={`collapse ms-5 ${activeSection === 'home' ? 'show' : ''}`}>
-                            <ul className="btn-toggle-nav list-unstyled fw-normal pb-1 small">
-                                <li><Link to="/admin/dashboard" className="link-body-emphasis d-inline-flex text-decoration-none rounded">Overview</Link></li>
-                                <li><Link to="/admin/product/view" className="link-body-emphasis d-inline-flex text-decoration-none rounded">Products</Link></li>
-                                <li><Link to="/admin/dashboard#orders-section" className="link-body-emphasis d-inline-flex text-decoration-none rounded">Orders</Link></li>
-                            </ul>
-                        </div>
-                    </li>
-                    <li className="mb-1">
-                        <button className="btn btn-toggle d-inline-flex align-items-center rounded border-0"
-                            onClick={() => handleCollapseToggle('dashboard')}>
-                            <i className={`bi bi-chevron-right rotate-icon ${activeSection === 'dashboard' ? 'expanded' : 'collapsed'}`}></i>
-                            Dashboard
-                        </button>
-                        <div className={`collapse ms-5 ${activeSection === 'dashboard' ? 'show' : ''}`}>
-                            <ul className="btn-toggle-nav list-unstyled fw-normal pb-1 small">
-                                <li><Link to="/admin/dashboard" className="link-body-emphasis d-inline-flex text-decoration-none rounded">Overview</Link></li>
-                                <li><Link to="/admin/dashboard" className="link-body-emphasis d-inline-flex text-decoration-none rounded">Sales & Reports</Link></li>
-                                <li><Link to="/admin/dashboard#orders-section" className="link-body-emphasis d-inline-flex text-decoration-none rounded">Order Management</Link></li>
-                            </ul>
-                        </div>
-                    </li>
-                    <li className="mb-1">
-                        <button className="btn btn-toggle d-inline-flex align-items-center rounded border-0"
-                            onClick={() => handleCollapseToggle('category')}>
-                            <i className={`bi bi-chevron-right rotate-icon ${activeSection === 'category' ? 'expanded' : 'collapsed'}`}></i>
-                            Category
-                        </button>
-                        <div className={`collapse ms-5 ${activeSection === 'category' ? 'show' : ''}`}>
-                            <ul className="btn-toggle-nav list-unstyled fw-normal pb-1 small">
-                                <li><Link to="/admin/category/add" className="link-body-emphasis d-inline-flex text-decoration-none rounded">Add</Link></li>
-                                <li><Link to="/admin/category/view" className="link-body-emphasis d-inline-flex text-decoration-none rounded">View</Link></li>
-                            </ul>
-                        </div>
-                    </li>
-                    <li className="mb-1">
-                        <button className="btn btn-toggle d-inline-flex align-items-center rounded border-0"
-                            onClick={() => handleCollapseToggle('product')}>
-                            <i className={`bi bi-chevron-right rotate-icon ${activeSection === 'product' ? 'expanded' : 'collapsed'}`}></i>
-                            Product
-                        </button>
-                        <div className={`collapse ms-5 ${activeSection === 'product' ? 'show' : ''}`}>
-                            <ul className="btn-toggle-nav list-unstyled fw-normal pb-1 small">
-                                <li><Link to="/admin/product/add" className="link-body-emphasis d-inline-flex text-decoration-none rounded">Add</Link></li>
-                                <li><Link to="/admin/product/view" className="link-body-emphasis d-inline-flex text-decoration-none rounded">View</Link></li>
-                            </ul>
-                        </div>
-                    </li>
-
-                    <li className="mb-1">
-                        <button className="btn btn-toggle d-inline-flex align-items-center rounded border-0"
-                            onClick={() => handleCollapseToggle('searchProduct')}>
-                            <i className={`bi bi-chevron-right rotate-icon ${activeSection === 'searchProduct' ? 'expanded' : 'collapsed'}`}></i>
-                            Search Product
-                        </button>
-                        <div className={`collapse ms-5 ${activeSection === 'searchProduct' ? 'show' : ''}`}>
-                            <ul className="btn-toggle-nav list-unstyled fw-normal pb-1 small">
-                                <li><Link to="/admin/product/search" className="link-body-emphasis d-inline-flex text-decoration-none rounded">Search</Link></li>
-                            </ul>
-                        </div>
-                    </li>
-
-
-                    <li className="border-top my-3"></li>
-                    <li className="mb-1">
-                        <button className="btn btn-toggle d-inline-flex align-items-center rounded border-0"
-                            onClick={() => handleCollapseToggle('account')}>
-                            <i className={`bi bi-chevron-right rotate-icon ${activeSection === 'account' ? 'expanded' : 'collapsed'}`}></i>
-                            Orders & Stats
-                        </button>
-                        <div className={`collapse ms-5 ${activeSection === 'account' ? 'show' : ''}`}>
-                            <ul className="btn-toggle-nav list-unstyled fw-normal pb-1 small">
-                                <li><Link to="/admin/dashboard" className="link-body-emphasis d-inline-flex text-decoration-none rounded">Overview</Link></li>
-                                <li><Link to="/admin/dashboard#orders-section" className="link-body-emphasis d-inline-flex text-decoration-none rounded">Recent Orders</Link></li>
-                                <li><Link to="/admin/product/view" className="link-body-emphasis d-inline-flex text-decoration-none rounded">Low Stock</Link></li>
-                            </ul>
-                        </div>
-                    </li>
-                </ul>
+        <aside className={`admin-sidebar ${open ? 'is-open' : ''}`}>
+            <div className="admin-sidebar-brand">
+                <span className="admin-brand-logo">
+                    <i className="bi bi-bag-heart-fill"></i>
+                </span>
+                <div className="admin-brand-text">
+                    <span className="admin-brand-name">e-shop</span>
+                    <span className="admin-brand-sub">Admin Panel</span>
+                </div>
+                <button type="button" className="admin-sidebar-close" onClick={onClose} aria-label="Close menu">
+                    <i className="bi bi-x-lg"></i>
+                </button>
             </div>
-        </div>
-    )
-}
+
+            <nav className="admin-nav">
+                {navSections.map(section => (
+                    <div className="admin-nav-group" key={section.label}>
+                        <span className="admin-nav-label">{section.label}</span>
+                        {section.items.map(item => (
+                            item.hash ? (
+                                <Link
+                                    key={item.to}
+                                    to={item.to}
+                                    className={`admin-nav-link ${onOrders ? 'active' : ''}`}
+                                    onClick={onClose}
+                                >
+                                    <i className={`bi ${item.icon}`}></i>
+                                    <span>{item.label}</span>
+                                </Link>
+                            ) : (
+                                <NavLink
+                                    key={item.to}
+                                    to={item.to}
+                                    end={item.end}
+                                    className={({ isActive }) => `admin-nav-link ${isActive ? 'active' : ''}`}
+                                    onClick={onClose}
+                                >
+                                    <i className={`bi ${item.icon}`}></i>
+                                    <span>{item.label}</span>
+                                </NavLink>
+                            )
+                        ))}
+                    </div>
+                ))}
+            </nav>
+
+            <div className="admin-sidebar-footer">
+                <div className="admin-user">
+                    <span className="admin-user-avatar">{initial}</span>
+                    <div className="admin-user-meta">
+                        <span className="admin-user-name">{adminName}</span>
+                        <span className="admin-user-role">Store administrator</span>
+                    </div>
+                </div>
+                <button type="button" className="admin-logout-btn" onClick={handleLogout}>
+                    <i className="bi bi-box-arrow-right"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+    );
+};

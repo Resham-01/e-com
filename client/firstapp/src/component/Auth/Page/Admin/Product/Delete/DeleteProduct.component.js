@@ -1,5 +1,5 @@
     import React, { useEffect, useState } from "react";
-    import { Sidebar } from "../../../../../common/Sidebar/Sidebar.component";
+    import { AdminLayout } from "../../AdminLayout.component";
     import { useNavigate, useParams } from "react-router-dom";
     import httpClient from "../../../../../utility/httpClient";
     import { ErrorHandler } from "../../../../../utility/ErrorHandler";
@@ -40,25 +40,21 @@
         }
 
         return (
-            <>
-                <div className="row pt-0 mt-0">
-                    <div className="col-md-3">
-                        <Sidebar />
-                    </div>
-                    <div className="col-md-9 shadow-lg p-5">
-                        {
-                            isLoading ? <Loader />
-                                :
-                                <ProductInformation
-                                    productData={product}
-                                    deleteProduct={delete_product}
-                                    handleDelete = {delete_product}
-                                    deleteCallback={handleDelete}
-                                ></ProductInformation>
-                        }
-                    </div>
-                </div>
-            </>
+            <AdminLayout
+                title="Delete Product"
+                subtitle="Review the product before permanently removing it."
+            >
+                {
+                    isLoading ? <Loader />
+                        :
+                        <ProductInformation
+                            productData={product}
+                            deleteProduct={delete_product}
+                            handleDelete = {delete_product}
+                            deleteCallback={handleDelete}
+                        ></ProductInformation>
+                }
+            </AdminLayout>
         );
     };
 

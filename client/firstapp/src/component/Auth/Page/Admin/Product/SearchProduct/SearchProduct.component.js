@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Sidebar } from "../../../../../common/Sidebar/Sidebar.component";
+import { AdminLayout } from "../../AdminLayout.component";
 import { Button } from "../../../../../common/Button/Button.component";
 import httpClient from "../../../../../utility/httpClient";
 import { ErrorHandler } from "../../../../../utility/ErrorHandler";
@@ -105,19 +105,19 @@ export const SearchProduct = props => {
                         clearSearchData = {clearingData}
                     ></ViewProduct>
                     :
-                    <div className="row pt-0 mt-0">
-                        <div className="col-md-3">
-                            <Sidebar />
-                        </div>
-                        <div className="col-md-9">
-                            <div className="shadow-lg m-5 p-5 border rounded" style={{ backgroundColor: "#f9f9f9" }}>
-                                <h1 className="mb-4">Advanced Product Search</h1>
-                                <form onSubmit={handleSubmit}>
+                    <AdminLayout
+                        title="Search Products"
+                        subtitle="Find products quickly using category, price, color, or dates."
+                    >
+                        <div className="form-container">
+                            <h5>Advanced Product Search</h5>
+                            <form onSubmit={handleSubmit}>
 
-                                    <div className="col">
-                                        <label>Category</label>
-                                        <select className="form-control form-control-lg" name="category" onChange={handleChangeCategory}>
-                                            <option value={""}>-----------Select Category--------------</option>
+                                <div className="row">
+                                    <div className="col-md-6 form-group mb-3">
+                                        <label className="form-label">Category</label>
+                                        <select className="form-select" name="category" onChange={handleChangeCategory}>
+                                            <option value={""}>Select Category</option>
                                             {
                                                 categories && categories.length && categories.map((category, index) => {
                                                     return <option key={index} value={category}>{category}</option>
@@ -126,10 +126,10 @@ export const SearchProduct = props => {
                                         </select>
                                     </div>
 
-                                    <div className="col">
-                                        <label>Product Name</label>
-                                        <select className="form-control form-control-lg" name="product_name" onChange={handleChange} value={data.product_name || ""}>
-                                            <option value="">-----------Select Product--------------</option>
+                                    <div className="col-md-6 form-group mb-3">
+                                        <label className="form-label">Product Name</label>
+                                        <select className="form-select" name="product_name" onChange={handleChange} value={data.product_name || ""}>
+                                            <option value="">Select Product</option>
                                             {
                                                 filteredProducts && filteredProducts.length && filteredProducts.map(product => {
                                                     return <option key={product._id} value={product.product_name}>{product.product_name}</option>
@@ -137,56 +137,58 @@ export const SearchProduct = props => {
                                             }
                                         </select>
                                     </div>
+                                </div>
 
-                                    <div className="col">
-                                        <label>Color</label>
-                                        <input type="text" className="form-control form-control-lg" name="color" onChange={handleChange} />
+                                <div className="row">
+                                    <div className="col-md-4 form-group mb-3">
+                                        <label className="form-label">Color</label>
+                                        <input type="text" className="form-control" name="color" onChange={handleChange} />
                                     </div>
-                                    <div className="row mb-3">
-                                        <div className="col">
-                                            <label>Minimum Price</label>
-                                            <input type="number" className="form-control form-control-lg" name="minPrice" onChange={handleChange} />
-                                        </div>
-                                        <div className="col">
-                                            <label>Maximum Price</label>
-                                            <input type="number" className="form-control form-control-lg" name="maxPrice" onChange={handleChange} />
+                                    <div className="col-md-4 form-group mb-3">
+                                        <label className="form-label">Minimum Price</label>
+                                        <input type="number" className="form-control" name="minPrice" onChange={handleChange} />
+                                    </div>
+                                    <div className="col-md-4 form-group mb-3">
+                                        <label className="form-label">Maximum Price</label>
+                                        <input type="number" className="form-control" name="maxPrice" onChange={handleChange} />
+                                    </div>
+                                </div>
+
+                                <div className="row">
+                                    <div className="col-md-6 form-group mb-3">
+                                        <label className="form-label">From Date</label>
+                                        <input type="date" className="form-control" name="from_date" onChange={handleChange} />
+                                    </div>
+                                    <div className="col-md-6 form-group mb-3">
+                                        <div className="form-check mt-md-4 pt-md-2">
+                                            <input type="checkbox" className="form-check-input" id="multipleDateRange" name="multipleDateRange" onChange={handleChange}></input>
+                                            <label className="form-check-label" htmlFor="multipleDateRange">Multiple Date Range?</label>
                                         </div>
                                     </div>
+                                </div>
 
-
-                                    
-                                        <div className="col">
-                                            <label>From Date</label>
-                                            <input type="date" className="form-control form-control-lg" name="from_date" onChange={handleChange} />
+                                {
+                                    data.multipleDateRange &&
+                                    <div className="row">
+                                        <div className="col-md-6 form-group mb-3">
+                                            <label className="form-label">To Date</label>
+                                            <input type="date" className="form-control" name="to_date" onChange={handleChange} />
                                         </div>
-
-                                        <input type="checkbox" className="my-3 me-2" name="multipleDateRange" onChange={handleChange}></input>
-                                        <label htmlFor="multipleDateRange">Multiple Date Range?</label>
-                                        <br />
-                                        {
-                                            data.multipleDateRange &&
-                                            <>
-                                                <div className="col">
-                                                    <label>To Date</label>
-                                                    <input type="date" className="form-control form-control-lg" name="to_date" onChange={handleChange} />
-                                                </div>
-                                            </>
-                                        }
-                                    
-
-
-                                    <div className="d-flex justify-content-end mt-4">
-                                        <Button
-                                            enabledLabel="Search Product"
-                                            disabledLabel="Searching Product"
-                                            isSubmitting={false}
-                                            isValidForm={true}
-                                        />
                                     </div>
-                                </form>
-                            </div>
+                                }
+
+                                <div className="d-flex justify-content-end mt-4">
+                                    <Button
+                                        enabledLabel="Search Product"
+                                        disabledLabel="Searching Product"
+                                        isSubmitting={false}
+                                        isValidForm={true}
+                                        className="btn furni-btn px-4 py-2"
+                                    />
+                                </div>
+                            </form>
                         </div>
-                    </div>
+                    </AdminLayout>
             }
 
         </>

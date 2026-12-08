@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react"
-import { Sidebar } from "../../../../../common/Sidebar/Sidebar.component"
-import { useParams } from "react-router-dom"
+import { AdminLayout } from "../../AdminLayout.component"
+import { useNavigate, useParams } from "react-router-dom"
 import httpClient from "../../../../../utility/httpClient"
 import { ErrorHandler } from "../../../../../utility/ErrorHandler"
 import { Loader } from "../../../../../common/Loader/Loader.component"
@@ -11,6 +11,7 @@ export const ProductDetails = props => {
     const [product, setProudct] = useState({})
     const { product_id } = useParams()
     const [isLoading, setIsLoading] = useState(false)
+    const navigate = useNavigate()
 
     useEffect(() => {
         setIsLoading(true)
@@ -29,25 +30,21 @@ export const ProductDetails = props => {
 
 
     return (
-        <>
-            <div className="row pt-0 mt-0">
-                <div className="col-md-3">
-                    <Sidebar />
-                </div>
-
-                <div className="col-md-9 shadow-lg p-5">
-                    {
-                        isLoading
-                            ? <Loader />
-                            :
-                            <ProductInformation
-                                productData={product}
-                            ></ProductInformation>
-                    }
-
-                </div>
-            </div>
-
-        </>
+        <AdminLayout
+            title="Product Details"
+            subtitle="Review the full information and images for this product."
+        >
+            <button type="button" className="admin-back-btn" onClick={() => navigate(-1)}>
+                <i className="bi bi-arrow-left"></i> Back
+            </button>
+            {
+                isLoading
+                    ? <Loader />
+                    :
+                    <ProductInformation
+                        productData={product}
+                    ></ProductInformation>
+            }
+        </AdminLayout>
     )
 }

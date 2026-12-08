@@ -1,4 +1,6 @@
 const mongoose = require("mongoose")
+const fs = require("fs")
+const path = require("path")
 const productModel = require("../model/product.module")
 const categoryModel = require("../model/category.model")
 
@@ -147,6 +149,13 @@ exports.productDetails = async (req, res, next) => {
 
 
 exports.updateProduct = (req, res, next) => {
+    if (req.fileTypeError) {
+        return next({
+            msg: "invalid file format",
+            status: 400
+        })
+    }
+
     productModel.findById(req.params.product_id)
         .then(product => {
             if (!product) {
@@ -155,9 +164,31 @@ exports.updateProduct = (req, res, next) => {
                     status: 400
                 })
             }
+
             product.vendor = req.user._id;
             map_product_request(req.body, product);
-            console.log("update data: ", product)
+
+            // Remove any images the user marked for deletion
+            let removeList = req.body.imagesToRemove;
+            if (removeList) {
+                removeList = (Array.isArray(removeList) ? removeList : [removeList]).map(String);
+                product.product_img = (product.product_img || []).filter(
+                    image => !removeList.includes(String(image))
+                );
+
+                // Best-effort cleanup of removed files on disk
+                const imagesDir = path.join(process.cwd(), "uploads", "images");
+                removeList.forEach(fileName => {
+                    fs.promises.unlink(path.join(imagesDir, path.basename(fileName))).catch(() => { });
+                });
+            }
+
+            // Append newly uploaded images
+            if (req.files && req.files.length) {
+                const uploadedImages = req.files.map(file => file.filename);
+                product.product_img = [...(product.product_img || []), ...uploadedImages];
+            }
+
             return product.save();
         })
         .then(() => {
